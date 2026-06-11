@@ -3,86 +3,77 @@
 
 @push('styles')
 <style>
-    .admin-users { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
-    .page-header { margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); }
-    
-    .btn-primary {
-        padding: 12px 24px; background: var(--teal); color: #fff;
-        border: none; border-radius: 12px; font-size: 14px; font-weight: 700;
-        cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 8px;
+    .admin-users { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
     }
-    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px;
+        opacity: var(--theme-pattern-opacity, 0.04);
+        transition: background .3s;
+    }
+    .page-header-inner {
+        max-width: 1400px; margin: 0 auto; padding: 36px 32px;
+        position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.65); }
+
+    .btn-primary {
+        padding: 11px 22px; background: rgba(255,255,255,.15); color: #fff;
+        border: 1.5px solid rgba(255,255,255,.3); border-radius: 100px; font-size: 14px; font-weight: 700;
+        cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 8px;
+        backdrop-filter: blur(8px);
+    }
+    .btn-primary:hover { background: rgba(255,255,255,.25); transform: translateY(-1px); }
+
     .filter-tabs {
-        display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px;
-        border: 1px solid var(--gray-200); margin-bottom: 24px; flex-wrap: wrap;
+        display: flex; gap: 6px; background: #fff; padding: 5px;
+        border-radius: 100px; border: 1px solid var(--gray-200); margin-bottom: 24px; flex-wrap: wrap;
     }
     .filter-tab {
-        padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
-        border: none; background: transparent; color: var(--gray-600); cursor: pointer;
-        transition: all .2s;
+        padding: 9px 20px; border-radius: 100px; font-size: 14px; font-weight: 600;
+        border: none; background: transparent; color: var(--gray-600); cursor: pointer; transition: all .2s;
     }
     .filter-tab:hover { background: var(--gray-100); color: var(--gray-800); }
     .filter-tab.active { background: var(--teal); color: #fff; }
     
     .users-table {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        box-shadow: var(--shadow); overflow: auto;
+        background: #fff; border-radius: 20px; border: 1px solid var(--gray-100);
+        box-shadow: 0 2px 12px rgba(0,0,0,.06); overflow: auto;
     }
-    
-    table {
-        width: 100%; border-collapse: collapse; min-width: 800px;
-    }
-    
-    thead {
-        background: var(--gray-50);
-    }
-    
+
+    table { width: 100%; border-collapse: collapse; min-width: 800px; }
+    thead { background: var(--gray-50); }
     th {
-        padding: 16px 20px; text-align: left; font-size: 13px; font-weight: 700;
-        color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.5px;
+        padding: 14px 20px; text-align: left; font-size: 12px; font-weight: 700;
+        color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.7px;
     }
-    
-    td {
-        padding: 16px 20px; border-top: 1px solid var(--gray-100);
-        font-size: 14px; color: var(--gray-700);
-    }
-    
-    tbody tr:hover {
-        background: var(--gray-50);
-    }
-    
+    td { padding: 14px 20px; border-top: 1px solid var(--gray-100); font-size: 14px; color: var(--gray-700); }
+    tbody tr:hover { background: var(--gray-50); }
+
     .role-badge {
-        display: inline-block; padding: 4px 12px; border-radius: 8px;
-        font-size: 12px; font-weight: 600;
+        display: inline-block; padding: 4px 14px; border-radius: 100px;
+        font-size: 12px; font-weight: 700;
     }
-    .role-badge.user { background: #dbeafe; color: #3b82f6; }
-    .role-badge.doctor { background: #d1fae5; color: #10b981; }
-    .role-badge.clinic { background: #e9d5ff; color: #a855f7; }
-    
-    .action-btns {
-        display: flex; gap: 8px;
-    }
-    
+    .role-badge.user { background: #dbeafe; color: #2563eb; }
+    .role-badge.doctor { background: #d1fae5; color: #059669; }
+    .role-badge.clinic { background: #ede9fe; color: #7c3aed; }
+
+    .action-btns { display: flex; gap: 8px; }
+
     .btn-edit, .btn-delete {
-        padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+        padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
         border: none; cursor: pointer; transition: all .2s;
     }
-    
-    .btn-edit {
-        background: #dbeafe; color: #3b82f6;
-    }
-    .btn-edit:hover {
-        background: #3b82f6; color: #fff;
-    }
-    
-    .btn-delete {
-        background: #fee2e2; color: #dc2626;
-    }
-    .btn-delete:hover {
-        background: #dc2626; color: #fff;
-    }
+    .btn-edit { background: #dbeafe; color: #2563eb; }
+    .btn-edit:hover { background: #2563eb; color: #fff; }
+    .btn-delete { background: #fee2e2; color: #dc2626; }
+    .btn-delete:hover { background: #dc2626; color: #fff; }
     
     .empty-state {
         text-align: center; padding: 60px 24px; color: var(--gray-400);
@@ -139,18 +130,22 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div class="page-header-banner" style="padding-top:68px;">
+    <div class="page-header-inner">
+        <div>
+            <h1>👥 Kelola User</h1>
+            <p>Kelola semua akun pengguna, dokter, dan klinik</p>
+        </div>
+        <button class="btn-primary" onclick="openCreateModal()">
+            <i class="fa-solid fa-plus"></i> Tambah User Baru
+        </button>
+    </div>
+</div>
+<div style="background:var(--gray-50);min-height:100vh;">
     <div class="admin-users">
         <div class="alert success" id="successAlert">
             <i class="fa-solid fa-circle-check"></i>
             <span id="successMessage"></span>
-        </div>
-        
-        <div class="page-header">
-            <h1>👥 Kelola User</h1>
-            <button class="btn-primary" onclick="openCreateModal()">
-                <i class="fa-solid fa-plus"></i> Tambah User Baru
-            </button>
         </div>
 
         <div class="filter-tabs">

@@ -3,73 +3,82 @@
 
 @push('styles')
 <style>
-    .admin-messages { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
-    .page-header { margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); }
-    
+    .admin-messages { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
+    }
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px;
+        opacity: var(--theme-pattern-opacity, 0.04);
+        transition: background .3s;
+    }
+    .page-header-inner {
+        max-width: 1400px; margin: 0 auto; padding: 36px 32px;
+        position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.65); }
+
     .stats-grid {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 16px; margin-bottom: 32px;
     }
     .stat-card {
-        background: #fff; padding: 20px; border-radius: 12px;
-        border: 1px solid var(--gray-200); box-shadow: var(--shadow);
+        background: #fff; padding: 22px; border-radius: 20px;
+        border: 1px solid var(--gray-100); box-shadow: 0 2px 12px rgba(0,0,0,.06);
+        transition: all .3s;
     }
-    .stat-value { font-size: 32px; font-weight: 800; color: var(--teal); margin-bottom: 4px; }
-    .stat-label { font-size: 13px; font-weight: 600; color: var(--gray-600); text-transform: uppercase; }
-    
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.10); }
+    .stat-value { font-size: 34px; font-weight: 800; color: var(--teal); margin-bottom: 4px; }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; }
+
     .filter-tabs {
-        display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px;
-        border: 1px solid var(--gray-200); margin-bottom: 24px; flex-wrap: wrap;
+        display: flex; gap: 6px; background: #fff; padding: 5px;
+        border-radius: 100px; border: 1px solid var(--gray-200); margin-bottom: 24px; flex-wrap: wrap;
     }
     .filter-tab {
-        padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
-        border: none; background: transparent; color: var(--gray-600); cursor: pointer;
-        transition: all .2s;
+        padding: 9px 20px; border-radius: 100px; font-size: 14px; font-weight: 600;
+        border: none; background: transparent; color: var(--gray-600); cursor: pointer; transition: all .2s;
     }
     .filter-tab:hover { background: var(--gray-100); color: var(--gray-800); }
     .filter-tab.active { background: var(--teal); color: #fff; }
     
     .messages-list {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        box-shadow: var(--shadow);
+        background: #fff; border-radius: 20px; border: 1px solid var(--gray-100);
+        box-shadow: 0 2px 12px rgba(0,0,0,.06);
     }
-    
+
     .message-item {
         padding: 20px; border-bottom: 1px solid var(--gray-100);
         cursor: pointer; transition: all .2s;
     }
     .message-item:hover { background: var(--gray-50); }
     .message-item:last-child { border-bottom: none; }
-    .message-item.unread { background: var(--teal-50); border-left: 4px solid var(--teal); }
-    
+    .message-item.unread { background: rgba(13,148,136,.04); border-left: 3px solid var(--teal); }
+
     .message-header {
-        display: flex; justify-content: space-between; align-items: flex-start;
-        margin-bottom: 8px;
+        display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;
     }
     .message-sender { font-size: 16px; font-weight: 700; color: var(--gray-800); }
-    .message-date { font-size: 13px; color: var(--gray-500); }
-    
-    .message-subject {
-        font-size: 14px; font-weight: 600; color: var(--gray-700);
-        margin-bottom: 6px;
-    }
+    .message-date { font-size: 12px; color: var(--gray-500); }
+    .message-subject { font-size: 14px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
     .message-preview {
-        font-size: 14px; color: var(--gray-600); line-height: 1.5;
-        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-        overflow: hidden;
+        font-size: 13px; color: var(--gray-600); line-height: 1.5;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    
-    .message-meta {
-        display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;
-    }
+    .message-meta { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+
     .status-badge {
-        display: inline-block; padding: 4px 12px; border-radius: 8px;
-        font-size: 12px; font-weight: 600;
+        display: inline-block; padding: 4px 14px; border-radius: 100px;
+        font-size: 12px; font-weight: 700;
     }
-    .status-badge.unread { background: #fef3c7; color: #f59e0b; }
-    .status-badge.read { background: #dbeafe; color: #3b82f6; }
-    .status-badge.replied { background: #d1fae5; color: #10b981; }
+    .status-badge.unread { background: #fef3c7; color: #d97706; }
+    .status-badge.read { background: #dbeafe; color: #2563eb; }
+    .status-badge.replied { background: #d1fae5; color: #059669; }
     
     .empty-state {
         text-align: center; padding: 60px 24px; color: var(--gray-400);
@@ -156,15 +165,19 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div class="page-header-banner" style="padding-top:68px;">
+    <div class="page-header-inner">
+        <div>
+            <h1>📬 Pesan Masuk</h1>
+            <p>Lihat dan balas semua pesan dari pengguna</p>
+        </div>
+    </div>
+</div>
+<div style="background:var(--gray-50);min-height:100vh;">
     <div class="admin-messages">
         <div class="alert success" id="successAlert">
             <i class="fa-solid fa-circle-check"></i>
             <span id="successMessage"></span>
-        </div>
-        
-        <div class="page-header">
-            <h1>📬 Pesan Masuk</h1>
         </div>
 
         <div class="stats-grid" id="statsGrid">

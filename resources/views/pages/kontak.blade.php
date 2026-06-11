@@ -1,22 +1,58 @@
 @extends('layouts.app')
 @section('title', 'Kontak')
 @section('meta_desc', 'Hubungi tim Vetra. Kami siap membantu Anda 24/7 melalui WhatsApp, email, telepon, atau form pesan.')
-
 @push('styles')
 <style>
-    .contact-section { background:var(--gray-50); padding:64px 24px; }
+    /* ===== KONTAK HERO ===== */
+    .kontak-hero {
+        background: linear-gradient(135deg, #0a1628 0%, #0f2744 40%, #1a0a2e 100%);
+        padding: 72px 24px 64px; position: relative; overflow: hidden;
+    }
+    .kontak-hero::before {
+        content: ''; position: absolute; inset: 0;
+        background-image:
+            radial-gradient(circle at 15% 50%, rgba(168,85,247,.15) 0%, transparent 50%),
+            radial-gradient(circle at 85% 30%, rgba(13,148,136,.12) 0%, transparent 50%);
+        pointer-events: none;
+    }
+    .kontak-hero::after {
+        content: ''; position: absolute; inset: 0;
+        background-image: var(--theme-pattern);
+        background-size: 600px; background-repeat: repeat;
+        opacity: var(--theme-pattern-opacity, 0.04); pointer-events: none;
+    }
+    .kontak-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+    .kontak-hero-tag {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(168,85,247,.2); color: #d8b4fe;
+        padding: 6px 18px; border-radius: 100px; font-size: 12px; font-weight: 700;
+        margin-bottom: 18px; border: 1px solid rgba(168,85,247,.3); letter-spacing: .5px; text-transform: uppercase;
+    }
+    .kontak-hero h1 { font-size: 42px; font-weight: 700; color: #fff; margin-bottom: 12px; line-height: 1.2; letter-spacing: -0.5px; }
+    .kontak-hero h1 em { font-style: normal; color: #c084fc; }
+    .kontak-hero p { font-size: 16px; color: rgba(255,255,255,.75); max-width: 560px; line-height: 1.7; }
+    .kontak-hero-stats { display: flex; gap: 20px; margin-top: 28px; flex-wrap: wrap; }
+    .kontak-hero-stat {
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+        padding: 10px 18px; border-radius: 12px; backdrop-filter: blur(8px);
+    }
+    .kontak-hero-stat i { color: #c084fc; font-size: 16px; }
+    .kontak-hero-stat span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.85); }
+
+    .contact-section { background: var(--body-bg); padding: 64px 24px; }
     .contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:56px; align-items:start; }
     /* INFO SIDE */
     .contact-info-card {
-        background:#fff; border-radius:var(--radius-lg); padding:36px;
-        border:1px solid var(--gray-200); box-shadow:var(--shadow);
+        background: var(--card-bg); border-radius:var(--radius-lg); padding:36px;
+        border:1px solid var(--border-color); box-shadow:var(--shadow);
     }
     .contact-info-card h3 { font-size:20px; font-weight:800; color:var(--gray-800); margin-bottom:8px; }
     .contact-info-card > p { font-size:14px; color:var(--gray-500); line-height:1.7; margin-bottom:28px; }
     .contact-item { display:flex; align-items:flex-start; gap:14px; margin-bottom:22px; }
     .contact-item:last-of-type { margin-bottom:0; }
     .contact-item-icon {
-        width:46px; height:46px; border-radius:13px; background:var(--teal-pale);
+        width:46px; height:46px; border-radius: var(--radius-sm); background:var(--teal-pale);
         display:flex; align-items:center; justify-content:center;
         color:var(--teal); font-size:18px; flex-shrink:0;
     }
@@ -28,20 +64,20 @@
     .contact-item-text a { font-size:13px; color:var(--teal); font-weight:600; }
     .contact-item-text a:hover { text-decoration:underline; }
     /* SOCIAL */
-    .social-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--gray-100); }
+    .social-section { margin-top:28px; padding-top:24px; border-top:1px solid var(--border-color); }
     .social-section h4 { font-size:13px; font-weight:700; color:var(--gray-500); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px; }
     .social-links { display:flex; gap:10px; flex-wrap:wrap; }
     .social-btn {
         display:flex; align-items:center; gap:8px; padding:9px 16px;
-        border-radius:11px; background:var(--gray-50); border:1.5px solid var(--gray-200);
+        border-radius: 100px; background:var(--gray-50); border:1.5px solid var(--border-color);
         color:var(--gray-600); font-size:13px; font-weight:600; transition:all .2s;
     }
     .social-btn:hover { background:var(--teal); color:#fff; border-color:var(--teal); transform:translateY(-2px); }
     .social-btn i { font-size:15px; }
     /* FORM */
     .contact-form-card {
-        background:#fff; border-radius:var(--radius-lg); padding:40px;
-        border:1px solid var(--gray-200); box-shadow:var(--shadow);
+        background: var(--card-bg); border-radius:var(--radius-lg); padding:40px;
+        border:1px solid var(--border-color); box-shadow:var(--shadow);
     }
     .contact-form-card h3 { font-size:20px; font-weight:800; color:var(--gray-800); margin-bottom:6px; }
     .contact-form-card > p { font-size:14px; color:var(--gray-500); margin-bottom:28px; }
@@ -49,32 +85,32 @@
     .form-group { margin-bottom:20px; }
     .form-group label { display:block; font-size:13px; font-weight:600; color:var(--gray-700); margin-bottom:7px; }
     .form-group input, .form-group textarea, .form-group select {
-        width:100%; padding:12px 16px; border-radius:12px;
-        border:1.5px solid var(--gray-200); font-size:14px; font-family:inherit;
+        width:100%; padding:12px 16px; border-radius: var(--radius-sm);
+        border:1.5px solid var(--border-color); font-size:14px; font-family:inherit;
         color:var(--gray-800); background:var(--gray-50); transition:all .2s; outline:none;
     }
     .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-        border-color:var(--teal); background:#fff; box-shadow:0 0 0 3px rgba(13,148,136,.1);
+        border-color:var(--teal); background: var(--card-bg); box-shadow:0 0 0 3px rgba(13,148,136,.1);
     }
     .form-group textarea { resize:vertical; min-height:130px; }
     .form-group .error { color:var(--coral); font-size:12px; margin-top:5px; display:block; }
     .btn-submit {
         width:100%; padding:15px; background:var(--teal); color:#fff;
-        border:none; border-radius:14px; font-size:16px; font-weight:700;
+        border:none; border-radius: 100px; font-size:16px; font-weight:700;
         cursor:pointer; transition:all .25s; display:flex; align-items:center; justify-content:center; gap:9px;
         font-family:inherit;
     }
-    .btn-submit:hover { background:var(--teal-dark); transform:translateY(-1px); box-shadow:0 6px 20px rgba(13,148,136,.35); }
+    .btn-submit:hover { background:var(--teal-dark); transform:translateY(-1px); box-shadow: 0 8px 20px rgba(13,148,136,.35); }
     .alert-success {
         background:#f0fdf4; border:1px solid #bbf7d0; color:#15803d;
         padding:14px 18px; border-radius:12px; font-size:14px; font-weight:500;
         margin-bottom:24px; display:flex; align-items:center; gap:9px;
     }
     /* MAP PLACEHOLDER */
-    .map-section { background:var(--white); padding:0 24px 64px; }
+    .map-section { background: var(--body-bg); padding:0 24px 64px; }
     .map-card {
         max-width:1200px; margin:0 auto; border-radius:var(--radius-lg);
-        overflow:hidden; border:1px solid var(--gray-200); box-shadow:var(--shadow);
+        overflow:hidden; border:1px solid var(--border-color); box-shadow:var(--shadow);
     }
     .map-placeholder {
         height:300px; background:linear-gradient(135deg,var(--teal-50),#e0f2fe);
@@ -84,11 +120,11 @@
     .map-placeholder i { font-size:48px; opacity:.5; }
     .map-placeholder p { font-size:15px; color:var(--gray-500); font-weight:500; }
     /* FAQ */
-    .faq-section { background:var(--gray-50); padding:64px 24px; }
+    .faq-section { background: var(--gray-50); padding:64px 24px; }
     .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
     .faq-item {
-        background:#fff; border-radius:var(--radius); padding:22px 24px;
-        border:1px solid var(--gray-200); cursor:pointer; transition:all .2s;
+        background: var(--card-bg); border-radius:var(--radius); padding:22px 24px;
+        border:1px solid var(--border-color); cursor:pointer; transition:all .2s;
     }
     .faq-item:hover { border-color:var(--teal-light); box-shadow:var(--shadow); }
     .faq-q { font-size:15px; font-weight:700; color:var(--gray-800); display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -106,12 +142,26 @@
 
 @section('content')
 
-<!-- PAGE HEADER -->
-<div class="page-header">
-    <div class="page-header-inner">
-        <div class="page-header-tag"><i class="fa-solid fa-envelope"></i> Hubungi Kami</div>
-        <h1>Ada Pertanyaan? Kami Siap Membantu</h1>
-        <p>Hubungi tim Vetra melalui berbagai saluran komunikasi. Kami siap membantu Anda 24/7.</p>
+<!-- KONTAK HERO -->
+<div class="kontak-hero">
+    <div class="kontak-hero-inner">
+        <div class="kontak-hero-tag"><i class="fa-solid fa-envelope"></i> Hubungi Kami</div>
+        <h1>Ada Pertanyaan? <em>Kami Siap</em></h1>
+        <p>Hubungi tim Vetra melalui berbagai saluran komunikasi. Kami siap membantu Anda kapan saja, 24 jam sehari, 7 hari seminggu.</p>
+        <div class="kontak-hero-stats">
+            <div class="kontak-hero-stat">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Respons Cepat 24/7</span>
+            </div>
+            <div class="kontak-hero-stat">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Balas dalam 1×24 Jam</span>
+            </div>
+            <div class="kontak-hero-stat">
+                <i class="fa-solid fa-headset"></i>
+                <span>Dukungan Penuh</span>
+            </div>
+        </div>
     </div>
 </div>
 

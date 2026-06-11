@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'clinic',
             'phone' => '0812-0001-0001',
             'is_active' => true,
+            'profile_pic' => '/images/clinic_1.png',
         ]);
         
         ClinicProfile::create([
@@ -56,6 +57,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'clinic',
             'phone' => '0813-0002-0002',
             'is_active' => true,
+            'profile_pic' => '/images/clinic_2.png',
         ]);
         
         ClinicProfile::create([
@@ -82,6 +84,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'clinic',
             'phone' => '0814-0003-0003',
             'is_active' => true,
+            'profile_pic' => '/images/clinic_3.png',
         ]);
         
         ClinicProfile::create([
@@ -107,6 +110,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('dokter123'),
             'role' => 'doctor',
             'is_active' => true,
+            'profile_pic' => '/images/doctor_1.png',
         ]);
         
         DoctorProfile::create([
@@ -125,6 +129,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('dokter123'),
             'role' => 'doctor',
             'is_active' => true,
+            'profile_pic' => '/images/doctor_2.png',
         ]);
         
         DoctorProfile::create([
@@ -143,6 +148,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('dokter123'),
             'role' => 'doctor',
             'is_active' => true,
+            'profile_pic' => '/images/doctor_3.png',
         ]);
         
         DoctorProfile::create([
@@ -161,6 +167,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('dokter123'),
             'role' => 'doctor',
             'is_active' => true,
+            'profile_pic' => '/images/doctor_4.png',
         ]);
         
         DoctorProfile::create([
@@ -179,6 +186,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('dokter123'),
             'role' => 'doctor',
             'is_active' => true,
+            'profile_pic' => '/images/doctor_5.png',
         ]);
         
         DoctorProfile::create([
@@ -197,6 +205,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('dokter123'),
             'role' => 'doctor',
             'is_active' => true,
+            'profile_pic' => '/images/doctor_6.png',
         ]);
         
         DoctorProfile::create([

@@ -4,21 +4,30 @@
 @push('styles')
 <style>
     .doctors-container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
-    
-    .page-header { 
-        display: flex; justify-content: space-between; align-items: center; 
-        margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
     }
-    .page-header-left { flex: 1; }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); margin-bottom: 8px; }
-    .page-header p { font-size: 15px; color: var(--gray-500); }
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px; opacity: 0.06;
+        transition: background .3s;
+    }
+    .page-header-banner .page-header-inner {
+        max-width: 1200px; margin: 0 auto; padding: 36px 32px;
+        position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-banner .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-banner .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.75); }
     
     .btn-add-doctor {
         display: flex; align-items: center; gap: 8px; padding: 12px 24px;
-        background: var(--teal); color: #fff; border: none; border-radius: 12px;
-        font-weight: 700; font-size: 14px; cursor: pointer; transition: all .2s;
+        background: rgba(255,255,255,.2); color: #fff; border: 1.5px solid rgba(255,255,255,.4); border-radius: 12px;
+        font-weight: 700; font-size: 14px; cursor: pointer; transition: all .2s; backdrop-filter: blur(4px);
     }
-    .btn-add-doctor:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .btn-add-doctor:hover { background: rgba(255,255,255,.35); color: #fff; transform: translateY(-1px); }
     
     .doctors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
     .doctor-card {
@@ -181,22 +190,23 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div class="page-header-banner" style="padding-top:72px;">
+    <div class="page-header-inner">
+        <div>
+            <h1>👨‍⚕️ Dokter Kami</h1>
+            <p>Tim dokter hewan profesional di klinik Anda</p>
+        </div>
+        <button class="btn-add-doctor" onclick="openAddModal()">
+            <i class="fa-solid fa-plus"></i>
+            Tambah Dokter
+        </button>
+    </div>
+</div>
+<div style="background:var(--body-bg);min-height:calc(100vh - 72px);">
     <div class="doctors-container">
         <div class="alert success" id="successAlert">
             <i class="fa-solid fa-circle-check"></i>
             <span id="successMessage"></span>
-        </div>
-
-        <div class="page-header">
-            <div class="page-header-left">
-                <h1>👨‍⚕️ Dokter Kami</h1>
-                <p>Tim dokter hewan profesional di klinik kami</p>
-            </div>
-            <button class="btn-add-doctor" onclick="openAddModal()">
-                <i class="fa-solid fa-plus"></i>
-                Tambah Dokter
-            </button>
         </div>
 
         <div class="stats-bar" id="statsBar" style="display:none;">

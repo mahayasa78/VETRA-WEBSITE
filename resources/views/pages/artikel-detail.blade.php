@@ -1,16 +1,15 @@
 @extends('layouts.app')
 @section('title', $article->title)
 @section('meta_desc', Str::limit(strip_tags($article->content), 160))
-
 @push('styles')
 <style>
-    .detail-wrap { max-width:1200px; margin:0 auto; padding:56px 24px; display:grid; grid-template-columns:1fr 340px; gap:48px; align-items:start; }
+    .detail-wrap { max-width:1200px; margin:0 auto; padding:72px 24px; display:grid; grid-template-columns:1fr 340px; gap:48px; align-items:start; }
 
     /* ===== ARTICLE MAIN ===== */
     .article-main {}
     .article-cover {
         width:100%; height:400px; border-radius:var(--radius-lg); overflow:hidden;
-        background:linear-gradient(135deg,var(--teal-50),#e0f2fe);
+        background:linear-gradient(135deg,var(--teal-50),var(--border-color));
         display:flex; align-items:center; justify-content:center;
         font-size:96px; color:var(--teal); margin-bottom:36px;
     }
@@ -22,29 +21,29 @@
     .article-cat {
         display:inline-flex; align-items:center; gap:6px;
         background:var(--teal-pale); color:var(--teal-dark);
-        padding:5px 12px; border-radius:20px; font-size:12px; font-weight:700;
+        padding:5px 14px; border-radius:100px; font-size:12px; font-weight:700;
         text-transform:uppercase; letter-spacing:.5px;
     }
     .article-main-title { font-size:34px; font-weight:800; color:var(--gray-800); line-height:1.25; margin-bottom:20px; }
     .article-byline {
         display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-        padding:16px 20px; background:var(--gray-50); border-radius:14px;
-        border:1px solid var(--gray-200);
+        padding:16px 20px; background:var(--gray-50); border-radius:var(--radius);
+        border:1px solid var(--border-color);
     }
     .byline-author { display:flex; align-items:center; gap:10px; }
     .byline-ava {
-        width:40px; height:40px; border-radius:12px; background:var(--teal-pale);
+        width:40px; height:40px; border-radius:var(--radius-sm); background:var(--teal-pale);
         display:flex; align-items:center; justify-content:center; color:var(--teal); font-size:18px;
     }
     .byline-name { font-size:14px; font-weight:700; color:var(--gray-800); }
     .byline-role { font-size:12px; color:var(--gray-400); }
-    .byline-sep { width:1px; height:32px; background:var(--gray-200); }
+    .byline-sep { width:1px; height:32px; background:var(--border-color); }
     .byline-meta { font-size:13px; color:var(--gray-500); display:flex; align-items:center; gap:6px; }
 
     /* ===== ARTICLE CONTENT ===== */
     .article-content {
         font-size:16px; color:var(--gray-700); line-height:1.85;
-        border-top:1px solid var(--gray-200); padding-top:28px; margin-top:28px;
+        border-top:1px solid var(--border-color); padding-top:28px; margin-top:28px;
     }
     .article-content p { margin-bottom:18px; }
     .article-content h2 { font-size:22px; font-weight:800; color:var(--gray-800); margin:32px 0 14px; }
@@ -54,25 +53,25 @@
     .article-content strong { color:var(--gray-800); }
     .article-content blockquote {
         border-left:4px solid var(--teal); padding:16px 20px; margin:24px 0;
-        background:var(--teal-50); border-radius:0 12px 12px 0;
+        background:var(--teal-50); border-radius:0 var(--radius) var(--radius) 0;
         font-style:italic; color:var(--gray-600);
     }
-    .article-content img { border-radius:12px; margin:20px 0; max-width:100%; }
+    .article-content img { border-radius:var(--radius); margin:20px 0; max-width:100%; }
 
     /* ===== SHARE ===== */
     .article-share {
         display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-        padding:20px 24px; background:var(--gray-50); border-radius:14px;
-        border:1px solid var(--gray-200); margin-top:36px;
+        padding:20px 24px; background:var(--gray-50); border-radius:var(--radius);
+        border:1px solid var(--border-color); margin-top:36px;
     }
     .share-label { font-size:14px; font-weight:700; color:var(--gray-700); }
     .share-btn {
-        display:inline-flex; align-items:center; gap:7px; padding:9px 16px;
-        border-radius:10px; font-size:13px; font-weight:600; transition:all .2s;
+        display:inline-flex; align-items:center; gap:7px; padding:9px 18px;
+        border-radius:100px; font-size:13px; font-weight:600; transition:all .2s;
     }
     .share-btn.wa { background:#25d366; color:#fff; }
     .share-btn.wa:hover { background:#1ebe5d; transform:translateY(-1px); }
-    .share-btn.copy { background:var(--gray-100); color:var(--gray-700); border:1.5px solid var(--gray-200); cursor:pointer; font-family:inherit; }
+    .share-btn.copy { background:var(--gray-100); color:var(--gray-700); border:1.5px solid var(--border-color); cursor:pointer; font-family:inherit; }
     .share-btn.copy:hover { background:var(--gray-200); }
 
     /* ===== BACK LINK ===== */
@@ -86,11 +85,11 @@
     /* ===== SIDEBAR ===== */
     .sidebar { position:sticky; top:88px; }
     .sidebar-card {
-        background:#fff; border-radius:var(--radius-lg); border:1px solid var(--gray-200);
+        background:var(--card-bg); border-radius:var(--radius-lg); border:1px solid var(--border-color);
         overflow:hidden; margin-bottom:24px; box-shadow:var(--shadow);
     }
     .sidebar-card-head {
-        padding:16px 20px; border-bottom:1px solid var(--gray-100);
+        padding:16px 20px; border-bottom:1px solid var(--border-color);
         font-size:13px; font-weight:800; color:var(--gray-700);
         text-transform:uppercase; letter-spacing:1px;
         display:flex; align-items:center; gap:8px;
@@ -100,7 +99,7 @@
     /* author card */
     .author-card-body { padding:20px; text-align:center; }
     .author-big-ava {
-        width:64px; height:64px; border-radius:18px; background:var(--teal-pale);
+        width:64px; height:64px; border-radius:var(--radius); background:var(--teal-pale);
         display:flex; align-items:center; justify-content:center;
         color:var(--teal); font-size:28px; margin:0 auto 12px;
     }
@@ -111,13 +110,13 @@
     /* related articles */
     .related-item {
         display:flex; gap:12px; padding:14px 16px;
-        border-bottom:1px solid var(--gray-100); transition:background .2s;
+        border-bottom:1px solid var(--border-color); transition:background .2s;
     }
     .related-item:last-child { border-bottom:none; }
     .related-item:hover { background:var(--gray-50); }
     .related-thumb {
-        width:60px; height:60px; border-radius:10px; flex-shrink:0; overflow:hidden;
-        background:linear-gradient(135deg,var(--teal-50),#e0f2fe);
+        width:60px; height:60px; border-radius:var(--radius-sm); flex-shrink:0; overflow:hidden;
+        background:linear-gradient(135deg,var(--teal-50),var(--border-color));
         display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--teal);
     }
     .related-thumb img { width:100%; height:100%; object-fit:cover; }
@@ -155,11 +154,20 @@
         </a>
 
         <!-- Cover Image -->
+        @php
+            $imgSrc = '/images/article_pet.png';
+            $lower = strtolower($article->title . ' ' . $article->content);
+            if (str_contains($lower, 'kucing') || str_contains($lower, 'cat')) {
+                $imgSrc = '/images/article_cat.png';
+            } elseif (str_contains($lower, 'anjing') || str_contains($lower, 'dog') || str_contains($lower, 'hujan')) {
+                $imgSrc = '/images/article_dog.png';
+            }
+        @endphp
         <div class="article-cover">
             @if($article->image_url)
                 <img src="{{ $article->image_url }}" alt="{{ $article->title }}">
             @else
-                <i class="fa-solid fa-paw placeholder-icon"></i>
+                <img src="{{ $imgSrc }}" alt="{{ $article->title }}">
             @endif
         </div>
 
@@ -221,12 +229,21 @@
         <div class="sidebar-card">
             <div class="sidebar-card-head"><i class="fa-solid fa-newspaper"></i> Artikel Terkait</div>
             @foreach($related as $rel)
+            @php
+                $relImg = '/images/article_pet.png';
+                $relLower = strtolower($rel->title . ' ' . $rel->content);
+                if (str_contains($relLower, 'kucing') || str_contains($relLower, 'cat')) {
+                    $relImg = '/images/article_cat.png';
+                } elseif (str_contains($relLower, 'anjing') || str_contains($relLower, 'dog') || str_contains($relLower, 'hujan')) {
+                    $relImg = '/images/article_dog.png';
+                }
+            @endphp
             <a href="{{ route('artikel.detail', $rel) }}" class="related-item" style="text-decoration:none;display:flex;">
                 <div class="related-thumb">
                     @if($rel->image_url)
                         <img src="{{ $rel->image_url }}" alt="{{ $rel->title }}">
                     @else
-                        <i class="fa-solid fa-paw ph"></i>
+                        <img src="{{ $relImg }}" alt="{{ $rel->title }}">
                     @endif
                 </div>
                 <div>

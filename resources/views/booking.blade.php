@@ -3,10 +3,10 @@
 
 @push('styles')
 <style>
-    .booking-container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+    .booking-container { max-width: 800px; margin: 0 auto; padding: 72px 24px; }
     .booking-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        padding: 32px; margin-bottom: 24px; box-shadow: var(--shadow);
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+        padding: 40px; margin-bottom: 24px; box-shadow: var(--shadow);
     }
     .step-indicator {
         display: flex; justify-content: space-between; margin-bottom: 32px;
@@ -14,26 +14,28 @@
     }
     .step-indicator::before {
         content: ''; position: absolute; top: 20px; left: 0; right: 0; height: 2px;
-        background: var(--gray-200); z-index: 0;
+        background: var(--border-color); z-index: 0;
     }
     .step {
         flex: 1; text-align: center; position: relative; z-index: 1;
     }
     .step-circle {
-        width: 40px; height: 40px; border-radius: 50%; background: var(--gray-200);
+        width: 40px; height: 40px; border-radius: 50%; background: var(--gray-100);
         display: inline-flex; align-items: center; justify-content: center;
         font-weight: 700; color: var(--gray-500); margin-bottom: 8px;
+        border: 2px solid var(--border-color);
     }
-    .step.active .step-circle { background: var(--teal); color: #fff; }
-    .step.completed .step-circle { background: #10b981; color: #fff; }
+    .step.active .step-circle { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .step.completed .step-circle { background: #10b981; color: #fff; border-color: #10b981; }
     .step-label { font-size: 13px; font-weight: 600; color: var(--gray-500); }
     .step.active .step-label { color: var(--teal); }
     
     .form-group { margin-bottom: 20px; }
     .form-group label { display: block; font-size: 14px; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; }
     .form-group input, .form-group select, .form-group textarea {
-        width: 100%; padding: 12px 16px; border: 1.5px solid var(--gray-200);
-        border-radius: 10px; font-size: 15px; font-family: inherit; transition: all .2s;
+        width: 100%; padding: 12px 16px; border: 1.5px solid var(--border-color);
+        border-radius: var(--radius-sm); font-size: 15px; font-family: inherit; transition: all .2s;
+        background: var(--card-bg); color: var(--gray-800);
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
         outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.1);
@@ -41,13 +43,14 @@
     
     .pet-list { display: grid; gap: 12px; }
     .pet-item {
-        padding: 16px; border: 2px solid var(--gray-200); border-radius: 12px;
+        padding: 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius);
         cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 12px;
+        background: var(--card-bg);
     }
     .pet-item:hover { border-color: var(--teal-light); background: var(--teal-pale); }
     .pet-item.selected { border-color: var(--teal); background: var(--teal-pale); }
     .pet-icon {
-        width: 48px; height: 48px; border-radius: 12px; background: var(--teal-pale);
+        width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--teal-pale);
         display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--teal);
     }
     .pet-info h4 { font-size: 16px; font-weight: 700; color: var(--gray-800); margin-bottom: 2px; }
@@ -55,8 +58,9 @@
     
     .doctor-list { display: grid; gap: 12px; }
     .doctor-item {
-        padding: 16px; border: 2px solid var(--gray-200); border-radius: 12px;
+        padding: 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius);
         cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 12px;
+        background: var(--card-bg);
     }
     .doctor-item:hover { border-color: var(--teal-light); background: var(--teal-pale); }
     .doctor-item.selected { border-color: var(--teal); background: var(--teal-pale); }
@@ -71,15 +75,15 @@
     
     .btn-group { display: flex; gap: 12px; margin-top: 24px; }
     .btn-primary {
-        background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 12px;
+        background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 100px;
         font-weight: 700; font-size: 15px; border: none; cursor: pointer; transition: all .2s;
-        flex: 1;
+        flex: 1; box-shadow: 0 4px 14px rgba(13,148,136,.3);
     }
     .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    .btn-primary:disabled { background: var(--gray-300); cursor: not-allowed; transform: none; }
+    .btn-primary:disabled { background: var(--gray-300); cursor: not-allowed; transform: none; box-shadow: none; }
     .btn-secondary {
         background: var(--gray-100); color: var(--gray-700); padding: 13px 28px;
-        border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer;
+        border-radius: 100px; font-weight: 600; font-size: 15px; border: none; cursor: pointer;
     }
     
     .alert {
@@ -98,7 +102,7 @@
     
     .summary-row {
         display: flex; justify-content: space-between; padding: 12px 0;
-        border-bottom: 1px solid var(--gray-100);
+        border-bottom: 1px solid var(--border-color);
     }
     .summary-row:last-child { border-bottom: none; }
     .summary-label { font-size: 14px; color: var(--gray-600); }
@@ -107,7 +111,7 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div style="padding-top:68px;background:var(--body-bg);min-height:100vh;">
     <div class="booking-container">
         <div style="margin-bottom:24px;">
             <h1 style="font-size:32px;font-weight:800;color:var(--gray-800);margin-bottom:8px;">📅 Booking Jadwal</h1>
@@ -338,7 +342,7 @@
         container.innerHTML = clinics.map(clinic => {
             const profile = clinic.clinic_profile || {};
             const avatarContent = clinic.profile_pic 
-                ? `<img src="${clinic.profile_pic.startsWith('http') ? clinic.profile_pic : '/storage/' + clinic.profile_pic}" alt="${clinic.name}">`
+                ? `<img src="${(clinic.profile_pic.startsWith('http') || clinic.profile_pic.startsWith('/')) ? clinic.profile_pic : '/storage/' + clinic.profile_pic}" alt="${clinic.name}">`
                 : '<i class="fa-solid fa-hospital"></i>';
             
             return `
@@ -477,7 +481,7 @@
         container.innerHTML = doctors.map(doctor => {
             const user = doctor.user || {};
             const avatarContent = user.profile_pic 
-                ? `<img src="${user.profile_pic.startsWith('http') ? user.profile_pic : '/storage/' + user.profile_pic}" alt="${user.name}">`
+                ? `<img src="${(user.profile_pic.startsWith('http') || user.profile_pic.startsWith('/')) ? user.profile_pic : '/storage/' + user.profile_pic}" alt="${user.name}">`
                 : '<i class="fa-solid fa-user-doctor"></i>';
             
             return `

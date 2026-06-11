@@ -58,19 +58,19 @@
 .hero-btns { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:48px; }
 .btn-hero-primary {
     background: linear-gradient(135deg, #0d9488, #14b8a6);
-    color: #fff; padding: 15px 32px; border-radius: 14px;
-    font-weight: 700; font-size: 15px; display:inline-flex; align-items:center; gap:9px;
+    color: #fff; padding: 16px 36px; border-radius: 100px;
+    font-weight: 700; font-size: 16px; display:inline-flex; align-items:center; gap:10px;
     box-shadow: 0 8px 28px rgba(13,148,136,.4); transition: all .25s; border:none;
-    text-decoration:none;
+    text-decoration:none; letter-spacing:.2px;
 }
-.btn-hero-primary:hover { transform:translateY(-3px); box-shadow:0 14px 36px rgba(13,148,136,.5); }
+.btn-hero-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(13,148,136,.5); filter: brightness(1.05); }
 .btn-hero-ghost {
-    background: rgba(255,255,255,.08); color: #fff; padding: 15px 32px; border-radius: 14px;
-    font-weight: 600; font-size: 15px; border: 1.5px solid rgba(255,255,255,.25);
-    display:inline-flex; align-items:center; gap:9px; transition: all .25s; backdrop-filter:blur(8px);
+    background: rgba(255,255,255,.09); color: #fff; padding: 16px 36px; border-radius: 100px;
+    font-weight: 600; font-size: 16px; border: 1.5px solid rgba(255,255,255,.3);
+    display:inline-flex; align-items:center; gap:10px; transition: all .25s; backdrop-filter:blur(8px);
     text-decoration:none;
 }
-.btn-hero-ghost:hover { background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.5); transform:translateY(-2px); }
+.btn-hero-ghost:hover { background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.6); transform:translateY(-2px); }
 
 .hero-stats { display:flex; gap:28px; flex-wrap:wrap; }
 .hero-stat-item {
@@ -129,16 +129,17 @@
    ABOUT / STATS SECTION
 ═══════════════════════════════════════════════════ */
 .about-section {
-    background: #fff;
-    background-image: url('/images/vet_pets_bg.png');
-    background-size: cover;
+    background: var(--body-bg);
+    background-image: var(--theme-pattern);
+    background-size: repeat;
     background-position: center;
     background-blend-mode: overlay;
     position: relative;
 }
 .about-section::before {
     content:''; position:absolute; inset:0;
-    background: rgba(255,255,255,.92);
+    background: var(--card-bg);
+    opacity: 0.92;
 }
 .about-section .container { position:relative; z-index:1; }
 .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
@@ -159,14 +160,15 @@
 .about-text p { font-size:16px; color:var(--gray-600); line-height:1.8; margin-bottom:16px; }
 .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px; }
 .stat-card {
-    background: linear-gradient(135deg, var(--teal-50), #eff6ff);
-    border-radius:var(--radius); padding:24px;
-    border:1px solid rgba(13,148,136,.15); transition:all .3s;
+    background: var(--card-bg);
+    border-radius:var(--radius-lg); padding:28px;
+    border:1px solid var(--border-color); transition:all .35s;
+    box-shadow: var(--shadow-sm);
 }
-.stat-card:hover { border-color:var(--teal-light); box-shadow:var(--shadow); transform:translateY(-3px); }
-.stat-card .num { font-size:36px; font-weight:800; color:var(--teal); line-height:1; }
+.stat-card:hover { border-color:var(--teal-light); box-shadow:var(--shadow-lg); transform:translateY(-5px); }
+.stat-card .num { font-size:38px; font-weight:800; color:var(--teal); line-height:1; }
 .stat-card .lbl { font-size:13px; color:var(--gray-500); margin-top:6px; font-weight:500; }
-.stat-card .icon { font-size:28px; margin-bottom:12px; }
+.stat-card .icon { font-size:30px; margin-bottom:14px; }
 
 /* ═══════════════════════════════════════════════════
    FEATURES
@@ -186,13 +188,13 @@
 .features-section .section-sub { color:rgba(255,255,255,.65); }
 .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
 .feat-card {
-    background: rgba(255,255,255,.06); border-radius:var(--radius-lg); padding:30px;
-    border:1px solid rgba(255,255,255,.1); transition:all .3s; backdrop-filter:blur(8px);
+    background: rgba(255,255,255,.07); border-radius:var(--radius-lg); padding:32px;
+    border:1px solid rgba(255,255,255,.1); transition:all .35s; backdrop-filter:blur(8px);
 }
-.feat-card:hover { transform:translateY(-6px); background:rgba(255,255,255,.1); border-color:rgba(20,184,166,.4); box-shadow:0 20px 48px rgba(0,0,0,.3); }
+.feat-card:hover { transform:translateY(-8px); background:rgba(255,255,255,.12); border-color:rgba(20,184,166,.4); box-shadow:0 24px 56px rgba(0,0,0,.35); }
 .feat-icon {
-    width:54px; height:54px; border-radius:14px;
-    display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:18px;
+    width:58px; height:58px; border-radius:var(--radius);
+    display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:20px;
 }
 .feat-icon.teal   { background:rgba(13,148,136,.25); color:#5eead4; }
 .feat-icon.blue   { background:rgba(59,130,246,.2); color:#93c5fd; }
@@ -201,7 +203,7 @@
 .feat-icon.green  { background:rgba(22,163,74,.2); color:#86efac; }
 .feat-icon.pink   { background:rgba(219,39,119,.2); color:#f9a8d4; }
 .feat-card h3 { font-size:18px; font-weight:700; color:#fff; margin-bottom:10px; }
-.feat-card p { font-size:14px; color:rgba(255,255,255,.6); line-height:1.75; }
+.feat-card p { font-size:14px; color:rgba(255,255,255,.65); line-height:1.8; }
 
 /* ═══════════════════════════════════════════════════
    HOW IT WORKS
@@ -216,7 +218,7 @@
     font-size:14px; font-weight:600; color:var(--gray-500); cursor:pointer;
     transition:all .25s; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:8px;
 }
-.how-tab.active { background:#fff; color:var(--teal); box-shadow:0 2px 12px rgba(0,0,0,.08); }
+.how-tab.active { background:var(--card-bg); color:var(--teal); box-shadow:0 2px 12px rgba(0,0,0,.08); }
 .how-tab i { font-size:15px; }
 .how-panel { display:none; }
 .how-panel.active { display:block; }
@@ -250,28 +252,28 @@
    PREVIEW / EXPLORE SECTION
 ═══════════════════════════════════════════════════ */
 .preview-section {
-    background: #fff;
+    background: var(--body-bg);
     position: relative;
 }
 .preview-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
 .preview-card {
-    background:#fff; border-radius:var(--radius-lg); padding:32px;
-    border:1.5px solid var(--gray-200); transition:all .3s;
-    box-shadow: 0 4px 16px rgba(0,0,0,.04);
+    background: var(--card-bg); border-radius:var(--radius-lg); padding:36px 32px;
+    border:1.5px solid var(--border-color); transition:all .35s;
+    box-shadow: var(--shadow);
     position: relative; overflow: hidden;
 }
 .preview-card::before {
-    content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    content:''; position:absolute; top:0; left:0; right:0; height:5px;
     background:linear-gradient(90deg, var(--teal), #0891b2);
-    transform: scaleX(0); transform-origin:left; transition:transform .3s;
+    transform: scaleX(0); transform-origin:left; transition:transform .35s;
 }
 .preview-card:hover::before { transform:scaleX(1); }
-.preview-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-xl); border-color:var(--teal-light); }
-.preview-card-icon { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:16px; }
-.preview-card h4 { font-size:18px; font-weight:700; color:var(--gray-800); margin-bottom:8px; }
-.preview-card p { font-size:14px; color:var(--gray-500); line-height:1.7; margin-bottom:20px; }
-.preview-link { font-size:13px; font-weight:700; color:var(--teal); display:inline-flex; align-items:center; gap:6px; transition:gap .2s; }
-.preview-link:hover { gap:10px; }
+.preview-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-xl); border-color:var(--teal-light); }
+.preview-card-icon { width:60px; height:60px; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:20px; }
+.preview-card h4 { font-size:19px; font-weight:700; color:var(--gray-800); margin-bottom:10px; }
+.preview-card p { font-size:14px; color:var(--gray-500); line-height:1.75; margin-bottom:22px; }
+.preview-link { font-size:14px; font-weight:700; color:var(--teal); display:inline-flex; align-items:center; gap:6px; transition:gap .25s; }
+.preview-link:hover { gap:12px; }
 
 /* ═══════════════════════════════════════════════════
    CTA SECTION

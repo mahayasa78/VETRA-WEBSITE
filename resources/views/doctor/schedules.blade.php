@@ -3,65 +3,76 @@
 
 @push('styles')
 <style>
-    .schedules-container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
-    
-    .page-header { 
-        display: flex; justify-content: space-between; align-items: center; 
-        margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+    .schedules-container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #0d2137 0%, #0a4a6b 50%, #0d9488 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
     }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); }
-    
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px; opacity: 0.05;
+        transition: background .3s;
+    }
+    .page-header-inner {
+        max-width: 1200px; margin: 0 auto; padding: 36px 32px;
+        position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.7); }
+
     .filter-tabs {
-        display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px;
-        border: 1px solid var(--gray-200);
+        display: flex; gap: 6px; background: rgba(255,255,255,.12); padding: 5px;
+        border-radius: 100px; border: 1px solid rgba(255,255,255,.2); flex-wrap: wrap;
     }
     .filter-tab {
-        padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
-        border: none; background: transparent; color: var(--gray-600); cursor: pointer;
+        padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 600;
+        border: none; background: transparent; color: rgba(255,255,255,.8); cursor: pointer;
         transition: all .2s;
     }
-    .filter-tab:hover { background: var(--gray-100); color: var(--gray-800); }
-    .filter-tab.active { background: var(--teal); color: #fff; }
+    .filter-tab:hover { background: rgba(255,255,255,.15); color: #fff; }
+    .filter-tab.active { background: #fff; color: var(--teal-dark); }
     
     .bookings-list { display: flex; flex-direction: column; gap: 16px; }
     .booking-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        box-shadow: var(--shadow); overflow: hidden; transition: all .3s;
+        background: #fff; border-radius: 20px; border: 1px solid var(--gray-100);
+        box-shadow: 0 2px 12px rgba(0,0,0,.06); overflow: hidden; transition: all .3s;
     }
-    .booking-card:hover { box-shadow: var(--shadow-lg); border-color: var(--teal); }
-    
+    .booking-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); border-color: var(--teal); }
+
     .booking-header {
-        padding: 20px 24px; display: flex; justify-content: space-between; 
+        padding: 20px 24px; display: flex; justify-content: space-between;
         align-items: start; gap: 16px; border-bottom: 1px solid var(--gray-100);
     }
     .booking-patient-info { display: flex; gap: 16px; align-items: start; flex: 1; }
     .patient-avatar {
-        width: 60px; height: 60px; border-radius: 12px; background: var(--teal-pale);
+        width: 60px; height: 60px; border-radius: 14px; background: rgba(13,148,136,.1);
         display: flex; align-items: center; justify-content: center; font-size: 28px;
         color: var(--teal); flex-shrink: 0;
     }
-    .patient-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-    
+    .patient-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+
     .patient-details { flex: 1; }
     .patient-name { font-size: 18px; font-weight: 700; color: var(--gray-800); margin-bottom: 4px; }
     .patient-contact {
-        font-size: 13px; color: var(--gray-500); display: flex; align-items: center; 
+        font-size: 13px; color: var(--gray-500); display: flex; align-items: center;
         gap: 12px; flex-wrap: wrap; margin-bottom: 8px;
     }
     .pet-badge {
-        display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-        background: var(--teal-pale); color: var(--teal-dark); border-radius: 8px;
+        display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px;
+        background: rgba(13,148,136,.1); color: var(--teal-dark); border-radius: 100px;
         font-size: 13px; font-weight: 600;
     }
-    
+
     .status-badge {
-        padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+        padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 700;
         white-space: nowrap;
     }
-    .status-badge.pending { background: #fef3c7; color: #f59e0b; }
-    .status-badge.confirmed { background: #dbeafe; color: #3b82f6; }
+    .status-badge.pending { background: #fef3c7; color: #d97706; }
+    .status-badge.confirmed { background: #dbeafe; color: #2563eb; }
     .status-badge.rejected { background: #fee2e2; color: #dc2626; }
-    .status-badge.done { background: #d1fae5; color: #10b981; }
+    .status-badge.done { background: #d1fae5; color: #059669; }
     
     .booking-body { padding: 20px 24px; }
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; }
@@ -94,7 +105,7 @@
         border-top: 1px solid var(--gray-100);
     }
     .btn-action {
-        flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 600;
+        flex: 1; padding: 10px; border-radius: 100px; font-size: 13px; font-weight: 700;
         border: none; cursor: pointer; transition: all .2s; display: flex;
         align-items: center; justify-content: center; gap: 6px;
     }
@@ -102,10 +113,10 @@
     .btn-confirm:hover { background: var(--teal-dark); transform: translateY(-1px); }
     .btn-reject { background: #fee2e2; color: #dc2626; }
     .btn-reject:hover { background: #dc2626; color: #fff; transform: translateY(-1px); }
-    .btn-done { background: #d1fae5; color: #10b981; }
-    .btn-done:hover { background: #10b981; color: #fff; transform: translateY(-1px); }
-    .btn-notes { background: #e9d5ff; color: #a855f7; }
-    .btn-notes:hover { background: #a855f7; color: #fff; transform: translateY(-1px); }
+    .btn-done { background: #d1fae5; color: #059669; }
+    .btn-done:hover { background: #059669; color: #fff; transform: translateY(-1px); }
+    .btn-notes { background: #ede9fe; color: #7c3aed; }
+    .btn-notes:hover { background: #7c3aed; color: #fff; transform: translateY(-1px); }
     
     .empty-state {
         text-align: center; padding: 80px 24px; background: #fff;
@@ -168,21 +179,25 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div class="page-header-banner" style="padding-top:72px;">
+    <div class="page-header-inner">
+        <div>
+            <h1>📅 Jadwal Pasien</h1>
+            <p>Kelola semua jadwal konsultasi Anda</p>
+        </div>
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterBookings('all')">Semua</button>
+            <button class="filter-tab" onclick="filterBookings('pending')">Menunggu</button>
+            <button class="filter-tab" onclick="filterBookings('confirmed')">Terkonfirmasi</button>
+            <button class="filter-tab" onclick="filterBookings('done')">Selesai</button>
+        </div>
+    </div>
+</div>
+<div style="background:var(--gray-50);min-height:100vh;">
     <div class="schedules-container">
         <div class="alert success" id="successAlert">
             <i class="fa-solid fa-circle-check"></i>
             <span id="successMessage"></span>
-        </div>
-
-        <div class="page-header">
-            <h1>📅 Jadwal Pasien</h1>
-            <div class="filter-tabs">
-                <button class="filter-tab active" onclick="filterBookings('all')">Semua</button>
-                <button class="filter-tab" onclick="filterBookings('pending')">Menunggu</button>
-                <button class="filter-tab" onclick="filterBookings('confirmed')">Terkonfirmasi</button>
-                <button class="filter-tab" onclick="filterBookings('done')">Selesai</button>
-            </div>
         </div>
 
         <div id="bookingsList">

@@ -3,24 +3,24 @@
 
 @push('styles')
 <style>
-    .bookings-container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+    .bookings-container { max-width: 1100px; margin: 0 auto; padding: 72px 24px; }
     .bookings-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
     .btn-book {
-        background: var(--teal); color: #fff; padding: 12px 24px; border-radius: 12px;
+        background: var(--teal); color: #fff; padding: 12px 26px; border-radius: 100px;
         font-weight: 700; font-size: 14px; border: none; cursor: pointer;
         display: flex; align-items: center; gap: 8px; transition: background .2s;
-        text-decoration: none;
+        text-decoration: none; box-shadow: 0 4px 12px rgba(13,148,136,.2);
     }
-    .btn-book:hover { background: var(--teal-dark); }
+    .btn-book:hover { background: var(--teal-dark); transform: translateY(-1px); }
     .bookings-list { display: flex; flex-direction: column; gap: 16px; }
     .booking-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        padding: 24px; box-shadow: var(--shadow); transition: box-shadow .2s;
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+        padding: 24px; box-shadow: var(--shadow); transition: all .25s;
     }
-    .booking-card:hover { box-shadow: var(--shadow-lg); }
+    .booking-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
     .booking-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
     .booking-date { font-size: 17px; font-weight: 800; color: var(--gray-800); }
-    .status-badge { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .status-badge { padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 700; white-space: nowrap; }
     .status-pending   { background: #fef3c7; color: #92400e; }
     .status-confirmed { background: #dbeafe; color: #1e40af; }
     .status-completed { background: #dcfce7; color: #166534; }
@@ -30,24 +30,24 @@
     .info-item { font-size: 14px; color: var(--gray-600); }
     .info-item strong { display: block; font-size: 12px; color: var(--gray-400); margin-bottom: 4px; }
     .cancel-btn {
-        margin-top: 16px; padding: 8px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
-        background: #fee2e2; color: #dc2626; border: none; cursor: pointer; transition: background .2s;
+        margin-top: 16px; padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 600;
+        background: #fee2e2; color: #dc2626; border: none; cursor: pointer; transition: all .2s;
     }
     .cancel-btn:hover { background: #dc2626; color: #fff; }
     .state-box {
-        text-align: center; padding: 60px 24px; background: #fff;
-        border-radius: 16px; border: 1px solid var(--gray-200);
+        text-align: center; padding: 60px 24px; background: var(--card-bg);
+        border-radius: var(--radius-lg); border: 1px solid var(--border-color);
     }
     .state-box i { font-size: 48px; margin-bottom: 16px; display: block; }
     .state-box p { font-size: 16px; color: var(--gray-500); }
     .state-box a {
-        display: inline-block; margin-top: 16px; padding: 10px 20px;
-        background: var(--teal); color: #fff; border-radius: 10px;
+        display: inline-block; margin-top: 16px; padding: 10px 22px;
+        background: var(--teal); color: #fff; border-radius: 100px;
         text-decoration: none; font-weight: 600;
     }
     .retry-btn {
-        display: inline-block; margin-top: 16px; padding: 10px 20px;
-        background: var(--teal); color: #fff; border-radius: 10px;
+        display: inline-block; margin-top: 16px; padding: 10px 22px;
+        background: var(--teal); color: #fff; border-radius: 100px;
         border: none; cursor: pointer; font-weight: 600; font-size: 14px;
         font-family: inherit;
     }
@@ -55,7 +55,7 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div style="padding-top:68px;background:var(--body-bg);min-height:100vh;">
     <div class="bookings-container">
         <div class="bookings-header">
             <div>

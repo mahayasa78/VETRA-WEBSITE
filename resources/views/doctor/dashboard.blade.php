@@ -3,94 +3,105 @@
 
 @push('styles')
 <style>
-    .doctor-dashboard { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
-    
-    .page-header { margin-bottom: 32px; }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); margin-bottom: 8px; }
-    .page-header p { font-size: 15px; color: var(--gray-500); }
-    
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 32px; }
+    .doctor-dashboard { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #0d2137 0%, #0a4a6b 50%, #0d9488 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
+    }
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px; opacity: 0.05;
+        transition: background .3s;
+    }
+    .page-header-inner {
+        max-width: 1200px; margin: 0 auto; padding: 36px 32px;
+        position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.7); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 32px; }
     .stat-card {
-        background: #fff; border-radius: 16px; padding: 24px; border: 1px solid var(--gray-200);
-        box-shadow: var(--shadow); transition: all .3s;
+        background: #fff; border-radius: 20px; padding: 24px; border: 1px solid var(--gray-100);
+        box-shadow: 0 2px 12px rgba(0,0,0,.06); transition: all .3s;
     }
-    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.10); }
     .stat-icon {
-        width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center;
-        justify-content: center; font-size: 24px; margin-bottom: 16px;
+        width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center;
+        justify-content: center; font-size: 22px; margin-bottom: 16px;
     }
-    .stat-card.pending .stat-icon { background: #fef3c7; color: #f59e0b; }
-    .stat-card.confirmed .stat-icon { background: #dbeafe; color: #3b82f6; }
-    .stat-card.done .stat-icon { background: #d1fae5; color: #10b981; }
-    .stat-card.month .stat-icon { background: #e9d5ff; color: #a855f7; }
-    
-    .stat-value { font-size: 32px; font-weight: 800; color: var(--gray-800); margin-bottom: 4px; }
-    .stat-label { font-size: 14px; color: var(--gray-500); }
-    
+    .stat-card.pending .stat-icon { background: linear-gradient(135deg,#fef3c7,#fde68a); color: #d97706; }
+    .stat-card.confirmed .stat-icon { background: linear-gradient(135deg,#dbeafe,#bfdbfe); color: #2563eb; }
+    .stat-card.done .stat-icon { background: linear-gradient(135deg,#d1fae5,#a7f3d0); color: #059669; }
+    .stat-card.month .stat-icon { background: linear-gradient(135deg,#ede9fe,#ddd6fe); color: #7c3aed; }
+
+    .stat-value { font-size: 34px; font-weight: 800; color: var(--gray-800); margin-bottom: 4px; }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .5px; }
+
     .section-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        box-shadow: var(--shadow); padding: 28px;
+        background: #fff; border-radius: 20px; border: 1px solid var(--gray-100);
+        box-shadow: 0 2px 12px rgba(0,0,0,.06); padding: 28px;
     }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .section-header h2 { font-size: 20px; font-weight: 800; color: var(--gray-800); }
+    .section-header {
+        display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+        padding-bottom: 16px; border-bottom: 2px solid var(--gray-100);
+    }
+    .section-header h2 { font-size: 18px; font-weight: 800; color: var(--gray-800); }
     .btn-link {
-        font-size: 14px; font-weight: 600; color: var(--teal); text-decoration: none;
+        font-size: 13px; font-weight: 600; color: var(--teal); text-decoration: none;
         display: flex; align-items: center; gap: 6px; transition: color .2s;
     }
     .btn-link:hover { color: var(--teal-dark); }
-    
-    .booking-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .booking-list { display: flex; flex-direction: column; gap: 14px; }
     .booking-item {
-        padding: 18px; border-radius: 12px; border: 1.5px solid var(--gray-200);
+        padding: 18px; border-radius: 16px; border: 1.5px solid var(--gray-100);
         transition: all .2s; display: flex; gap: 16px; align-items: start;
     }
-    .booking-item:hover { border-color: var(--teal); background: var(--teal-pale); }
-    
+    .booking-item:hover { border-color: var(--teal); background: rgba(13,148,136,.03); }
+
     .booking-avatar {
-        width: 56px; height: 56px; border-radius: 12px; background: var(--teal-pale);
+        width: 56px; height: 56px; border-radius: 14px; background: rgba(13,148,136,.1);
         display: flex; align-items: center; justify-content: center; font-size: 24px;
         color: var(--teal); flex-shrink: 0;
     }
-    .booking-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-    
+    .booking-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+
     .booking-info { flex: 1; }
     .booking-patient { font-size: 16px; font-weight: 700; color: var(--gray-800); margin-bottom: 4px; }
-    .booking-pet {
-        font-size: 14px; color: var(--gray-600); margin-bottom: 8px;
-        display: flex; align-items: center; gap: 6px;
-    }
-    .booking-date {
-        font-size: 13px; color: var(--gray-500); display: flex; align-items: center; gap: 6px;
-    }
-    
+    .booking-pet { font-size: 13px; color: var(--gray-600); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .booking-date { font-size: 12px; color: var(--gray-500); display: flex; align-items: center; gap: 6px; }
+
     .status-badge {
-        padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+        padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 700;
         white-space: nowrap;
     }
-    .status-badge.pending { background: #fef3c7; color: #f59e0b; }
-    .status-badge.confirmed { background: #dbeafe; color: #3b82f6; }
-    .status-badge.done { background: #d1fae5; color: #10b981; }
-    
-    .empty-state {
-        text-align: center; padding: 60px 24px; color: var(--gray-400);
-    }
+    .status-badge.pending { background: #fef3c7; color: #d97706; }
+    .status-badge.confirmed { background: #dbeafe; color: #2563eb; }
+    .status-badge.done { background: #d1fae5; color: #059669; }
+
+    .empty-state { text-align: center; padding: 60px 24px; color: var(--gray-400); }
     .empty-state i { font-size: 48px; margin-bottom: 16px; }
     .empty-state p { font-size: 15px; }
-    
-    .loading-spinner {
-        text-align: center; padding: 40px;
-    }
+
+    .loading-spinner { text-align: center; padding: 40px; }
     .loading-spinner i { font-size: 32px; color: var(--teal); }
 </style>
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
-    <div class="doctor-dashboard">
-        <div class="page-header">
+<div class="page-header-banner" style="padding-top:72px;">
+    <div class="page-header-inner">
+        <div>
             <h1>👨‍⚕️ Dashboard Dokter</h1>
             <p>Selamat datang kembali, <span id="doctorName">Dokter</span></p>
         </div>
+    </div>
+</div>
+<div style="background:var(--gray-50);min-height:100vh;">
+    <div class="doctor-dashboard">
 
         <!-- Stats Grid -->
         <div class="stats-grid" id="statsGrid">

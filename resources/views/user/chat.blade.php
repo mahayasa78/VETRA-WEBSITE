@@ -4,29 +4,29 @@
 @push('styles')
 <style>
     .chat-container { 
-        max-width: 1200px; margin: 0 auto; padding: 40px 24px; 
+        max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px; 
         display: grid; grid-template-columns: 320px 1fr; gap: 24px; 
-        height: calc(100vh - 148px); 
+        height: calc(100vh - 112px); 
     }
     
     /* Doctor List Sidebar */
     .doctor-list { 
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200); 
-        overflow: hidden; display: flex; flex-direction: column;
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color); 
+        overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
     }
     .doctor-list-header { 
-        padding: 20px; border-bottom: 1px solid var(--gray-200); 
+        padding: 20px; border-bottom: 1px solid var(--border-color); 
         font-size: 16px; font-weight: 800; color: var(--gray-800);
         display: flex; align-items: center; gap: 8px;
     }
     .doctor-list-body { flex: 1; overflow-y: auto; }
     
     .doctor-item { 
-        padding: 16px 20px; border-bottom: 1px solid var(--gray-100); 
+        padding: 16px 20px; border-bottom: 1px solid var(--border-color); 
         cursor: pointer; transition: all .2s; display: flex; gap: 12px; align-items: start;
     }
     .doctor-item:hover { background: var(--teal-pale); }
-    .doctor-item.active { background: var(--teal-pale); border-left: 3px solid var(--teal); }
+    .doctor-item.active { background: var(--teal-pale); border-left: 4px solid var(--teal); }
     
     .doctor-avatar {
         width: 48px; height: 48px; border-radius: 50%; background: var(--teal-pale);
@@ -43,10 +43,10 @@
     .doctor-spec { font-size: 12px; color: var(--gray-500); margin-bottom: 4px; }
     .doctor-status {
         display: inline-flex; align-items: center; gap: 4px;
-        font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px;
+        font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 100px;
     }
     .doctor-status.online { background: #d1fae5; color: #10b981; }
-    .doctor-status.offline { background: var(--gray-200); color: var(--gray-600); }
+    .doctor-status.offline { background: var(--border-color); color: var(--gray-600); }
     .doctor-status .dot {
         width: 6px; height: 6px; border-radius: 50%; background: currentColor;
     }
@@ -59,11 +59,11 @@
     
     /* Chat Window */
     .chat-window { 
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200); 
-        display: flex; flex-direction: column; 
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color); 
+        display: flex; flex-direction: column; box-shadow: var(--shadow);
     }
     .chat-header { 
-        padding: 20px 24px; border-bottom: 1px solid var(--gray-200); 
+        padding: 20px 24px; border-bottom: 1px solid var(--border-color); 
         display: flex; align-items: center; gap: 12px;
     }
     .chat-header-avatar {
@@ -79,10 +79,10 @@
     .chat-messages { 
         flex: 1; padding: 24px; overflow-y: auto; 
         display: flex; flex-direction: column; gap: 12px;
-        background: var(--gray-50);
+        background: var(--body-bg);
     }
     .message { 
-        max-width: 70%; padding: 12px 16px; border-radius: 12px; 
+        max-width: 70%; padding: 12px 16px; border-radius: var(--radius-sm); 
         font-size: 14px; line-height: 1.5; 
     }
     .message.sent { 
@@ -90,33 +90,36 @@
         border-bottom-right-radius: 4px; 
     }
     .message.received { 
-        align-self: flex-start; background: #fff; color: var(--gray-800); 
+        align-self: flex-start; background: var(--card-bg); color: var(--gray-800); 
         border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.05);
+        border: 1px solid var(--border-color);
     }
     .message-time {
         font-size: 11px; margin-top: 4px; opacity: 0.7;
     }
     
     .chat-input { 
-        padding: 20px 24px; border-top: 1px solid var(--gray-200); 
-        display: flex; gap: 12px; background: #fff;
+        padding: 20px 24px; border-top: 1px solid var(--border-color); 
+        display: flex; gap: 12px; background: var(--card-bg);
     }
     .chat-input input { 
-        flex: 1; padding: 12px 16px; border: 1.5px solid var(--gray-200); 
-        border-radius: 12px; font-size: 14px; font-family: inherit;
+        flex: 1; padding: 12px 20px; border: 1.5px solid var(--border-color); 
+        border-radius: 100px; font-size: 14px; font-family: inherit;
+        background: var(--body-bg); color: var(--gray-800);
     }
     .chat-input input:focus { 
         outline: none; border-color: var(--teal); 
         box-shadow: 0 0 0 3px rgba(13,148,136,.1);
     }
     .chat-input button { 
-        padding: 12px 24px; background: var(--teal); color: #fff; 
-        border: none; border-radius: 12px; font-weight: 700; cursor: pointer;
+        padding: 12px 26px; background: var(--teal); color: #fff; 
+        border: none; border-radius: 100px; font-weight: 700; cursor: pointer;
         transition: all .2s; display: flex; align-items: center; gap: 6px;
+        box-shadow: 0 4px 12px rgba(13,148,136,.2);
     }
-    .chat-input button:hover { background: var(--teal-dark); }
+    .chat-input button:hover { background: var(--teal-dark); transform: translateY(-1px); }
     .chat-input button:disabled { 
-        background: var(--gray-300); cursor: not-allowed; 
+        background: var(--gray-300); cursor: not-allowed; box-shadow: none; transform: none;
     }
     
     .welcome-message {
@@ -125,6 +128,7 @@
     .welcome-message i { font-size: 48px; margin-bottom: 12px; display: block; }
     .welcome-message h3 { font-size: 18px; color: var(--gray-700); margin-bottom: 8px; }
     .welcome-message p { font-size: 14px; }
+</style>
     
     @media (max-width: 768px) {
         .chat-container { grid-template-columns: 1fr; height: auto; }
@@ -134,7 +138,7 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div style="padding-top:68px;background:var(--body-bg);min-height:100vh;">
     <div class="chat-container">
         <!-- Doctor List Sidebar -->
         <div class="doctor-list">

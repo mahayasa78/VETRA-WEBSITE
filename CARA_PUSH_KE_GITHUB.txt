@@ -1,0 +1,229 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                    CARA PUSH PROJECT KE GITHUB                                ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                          SITUASI SAAT INI                                     │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+VIM EDITOR sedang terbuka untuk merge message.
+Kita perlu menutup vim terlebih dahulu.
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                    LANGKAH 1: TUTUP VIM EDITOR                                │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+Di terminal PowerShell yang terbuka:
+
+1. Tekan tombol: ESC (Escape key)
+
+2. Ketik (tanpa spasi): :wq
+
+3. Tekan: ENTER
+
+Penjelasan:
+- ESC = Keluar dari insert mode
+- :wq = Write and quit (simpan dan keluar)
+
+
+ATAU jika tidak mau menyimpan merge:
+
+1. Tekan: ESC
+
+2. Ketik: :q!
+
+3. Tekan: ENTER
+
+Penjelasan:
+- :q! = Quit without saving (keluar tanpa simpan)
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                  LANGKAH 2: JALANKAN SCRIPT PUSH                              │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+Setelah vim tertutup, di terminal PowerShell ketik:
+
+┌──────────────────────────────────────┐
+│ .\push-to-github.bat                 │
+└──────────────────────────────────────┘
+
+Script ini akan:
+1. Configure git untuk auto-merge
+2. Pull dari GitHub
+3. Push ke GitHub
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                  ALTERNATIF: CARA MANUAL (STEP BY STEP)                       │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+Jika script tidak bekerja, lakukan manual:
+
+STEP 1: Set git editor
+┌──────────────────────────────────────────────────────┐
+│ git config --global core.editor "notepad"            │
+└──────────────────────────────────────────────────────┘
+
+STEP 2: Abort merge yang stuck
+┌──────────────────────────────────────────────────────┐
+│ git merge --abort                                    │
+└──────────────────────────────────────────────────────┘
+
+STEP 3: Pull dengan no-edit flag
+┌──────────────────────────────────────────────────────────────────┐
+│ git pull origin main --no-edit --allow-unrelated-histories       │
+└──────────────────────────────────────────────────────────────────┘
+
+STEP 4: Push ke GitHub
+┌──────────────────────────────────────────────────────┐
+│ git push --set-upstream origin main                  │
+└──────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│              CARA PALING MUDAH: FORCE PUSH (GUNAKAN HATI-HATI!)               │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+Jika Anda yakin repository GitHub kosong atau tidak masalah ditimpa:
+
+STEP 1: Abort merge
+┌──────────────────────────────────────┐
+│ git merge --abort                    │
+└──────────────────────────────────────┘
+
+STEP 2: Force push
+┌──────────────────────────────────────────────────┐
+│ git push -f origin main                          │
+└──────────────────────────────────────────────────┘
+
+⚠️ WARNING: Force push akan menghapus history di GitHub!
+    Hanya gunakan jika Anda yakin tidak ada data penting di GitHub.
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                         VERIFIKASI PUSH BERHASIL                              │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+Setelah push berhasil, buka browser:
+
+┌────────────────────────────────────────────────────┐
+│ https://github.com/mahayasa78/VETRA-WEB           │
+└────────────────────────────────────────────────────┘
+
+Anda harus melihat:
+✓ File-file project
+✓ Commit history
+✓ Dokumentasi API yang baru dibuat
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                            TROUBLESHOOTING                                    │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+ERROR: "fatal: refusing to merge unrelated histories"
+SOLUTION: Tambahkan flag --allow-unrelated-histories
+┌──────────────────────────────────────────────────────────────────┐
+│ git pull origin main --allow-unrelated-histories --no-edit       │
+└──────────────────────────────────────────────────────────────────┘
+
+
+ERROR: "Updates were rejected because the remote contains work"
+SOLUTION: Pull dulu, lalu push
+┌──────────────────────────────────────────┐
+│ git pull origin main --no-edit           │
+│ git push origin main                     │
+└──────────────────────────────────────────┘
+
+
+ERROR: Authentication failed
+SOLUTION: GitHub akan buka browser untuk login
+- Login dengan GitHub account
+- Authorize access
+- Kembali ke terminal dan coba lagi
+
+
+ERROR: Vim masih tidak bisa ditutup
+SOLUTION: Close PowerShell dan buka yang baru
+1. Close PowerShell window
+2. Buka PowerShell baru
+3. cd c:\Users\ASUS\Downloads\api\vetra_web_terbaru\vetra_web-app
+4. git merge --abort
+5. Coba push lagi
+
+
+┌───────────────────────────────────────────────────────────────────────────────┐
+│                         RINGKASAN PERINTAH                                    │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+CARA TERCEPAT:
+┌────────────────────────────────────────────────────────────────┐
+│ 1. Tekan ESC di vim                                            │
+│ 2. Ketik :wq dan ENTER                                         │
+│ 3. Jalankan: .\push-to-github.bat                              │
+└────────────────────────────────────────────────────────────────┘
+
+
+CARA MANUAL:
+┌────────────────────────────────────────────────────────────────┐
+│ git config --global core.editor "notepad"                      │
+│ git merge --abort                                              │
+│ git pull origin main --no-edit --allow-unrelated-histories     │
+│ git push --set-upstream origin main                            │
+└────────────────────────────────────────────────────────────────┘
+
+
+CARA FORCE (HATI-HATI):
+┌────────────────────────────────────────┐
+│ git merge --abort                      │
+│ git push -f origin main                │
+└────────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                        SETELAH PUSH BERHASIL                                  ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+Repository Anda akan tersedia di:
+https://github.com/mahayasa78/VETRA-WEB
+
+Anda bisa:
+✓ Clone ke komputer lain
+✓ Collaborate dengan tim
+✓ Deploy ke production
+✓ Share dengan orang lain
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                           UNTUK PUSH SELANJUTNYA                              ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+Setelah first push berhasil, untuk push selanjutnya lebih mudah:
+
+┌────────────────────────────────────────┐
+│ git add .                              │
+│ git commit -m "your message"           │
+│ git push                               │
+└────────────────────────────────────────┘
+
+Lihat GIT_WORKFLOW.md untuk panduan lengkap!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+QUICK ACTION: 
+
+1. Tutup vim (ESC → :wq → ENTER)
+2. Run: .\push-to-github.bat
+3. Wait for completion
+4. Check: https://github.com/mahayasa78/VETRA-WEB
+
+DONE! 🎉
+
+═══════════════════════════════════════════════════════════════════════════════

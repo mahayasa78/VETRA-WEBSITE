@@ -3,73 +3,76 @@
 
 @push('styles')
 <style>
-    .chat-container { 
-        max-width: 1200px; margin: 0 auto; padding: 40px 24px; 
-        display: grid; grid-template-columns: 320px 1fr; gap: 24px; 
-        height: calc(100vh - 148px); 
+    .chat-page-wrapper {
+        padding-top: 72px; background: var(--gray-50); min-height: 100vh;
     }
-    
+    .chat-container {
+        max-width: 1200px; margin: 0 auto; padding: 24px;
+        display: grid; grid-template-columns: 320px 1fr; gap: 20px;
+        height: calc(100vh - 92px);
+    }
+
     /* Patient List Sidebar */
-    .patient-list { 
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200); 
-        overflow: hidden; display: flex; flex-direction: column;
+    .patient-list {
+        background: #fff; border-radius: 20px; border: 1px solid var(--gray-100);
+        box-shadow: 0 2px 12px rgba(0,0,0,.06); overflow: hidden; display: flex; flex-direction: column;
     }
-    .patient-list-header { 
-        padding: 20px; border-bottom: 1px solid var(--gray-200); 
-        font-size: 16px; font-weight: 800; color: var(--gray-800);
+    .patient-list-header {
+        padding: 18px 20px; border-bottom: 1px solid var(--gray-100);
+        font-size: 15px; font-weight: 800; color: var(--gray-800);
         display: flex; align-items: center; gap: 8px;
+        background: linear-gradient(to right, rgba(13,148,136,.05), transparent);
     }
     .patient-list-body { flex: 1; overflow-y: auto; }
-    
-    .patient-item { 
-        padding: 16px 20px; border-bottom: 1px solid var(--gray-100); 
+
+    .patient-item {
+        padding: 14px 18px; border-bottom: 1px solid var(--gray-100);
         cursor: pointer; transition: all .2s; display: flex; gap: 12px; align-items: start;
     }
-    .patient-item:hover { background: var(--teal-pale); }
-    .patient-item.active { background: var(--teal-pale); border-left: 3px solid var(--teal); }
-    
+    .patient-item:hover { background: rgba(13,148,136,.04); }
+    .patient-item.active { background: rgba(13,148,136,.08); border-left: 3px solid var(--teal); }
+
     .patient-avatar {
-        width: 48px; height: 48px; border-radius: 50%; background: var(--teal-pale);
+        width: 46px; height: 46px; border-radius: 50%; background: rgba(13,148,136,.1);
         display: flex; align-items: center; justify-content: center; color: var(--teal);
         font-size: 20px; flex-shrink: 0;
     }
     .patient-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-    
+
     .patient-info { flex: 1; min-width: 0; }
-    .patient-name { 
-        font-size: 14px; font-weight: 700; color: var(--gray-800); 
+    .patient-name {
+        font-size: 14px; font-weight: 700; color: var(--gray-800);
         margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .patient-last-message { 
-        font-size: 12px; color: var(--gray-500); 
+    .patient-last-message {
+        font-size: 12px; color: var(--gray-500);
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .patient-time { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
-    
+
     .unread-badge {
-        background: var(--teal); color: white; 
-        font-size: 11px; font-weight: 700;
-        padding: 2px 8px; border-radius: 10px;
-        display: inline-block;
+        background: var(--teal); color: white;
+        font-size: 10px; font-weight: 800;
+        padding: 2px 8px; border-radius: 100px;
+        display: inline-block; margin-left: 4px;
     }
-    
-    .empty-state {
-        padding: 40px 20px; text-align: center; color: var(--gray-400);
-    }
+
+    .empty-state { padding: 40px 20px; text-align: center; color: var(--gray-400); }
     .empty-state i { font-size: 32px; margin-bottom: 8px; display: block; }
     .empty-state p { font-size: 13px; }
-    
+
     /* Chat Window */
-    .chat-window { 
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200); 
-        display: flex; flex-direction: column; 
+    .chat-window {
+        background: #fff; border-radius: 20px; border: 1px solid var(--gray-100);
+        box-shadow: 0 2px 12px rgba(0,0,0,.06); display: flex; flex-direction: column;
     }
-    .chat-header { 
-        padding: 20px 24px; border-bottom: 1px solid var(--gray-200); 
+    .chat-header {
+        padding: 18px 24px; border-bottom: 1px solid var(--gray-100);
         display: flex; align-items: center; gap: 12px;
+        background: linear-gradient(to right, rgba(13,148,136,.05), transparent);
     }
     .chat-header-avatar {
-        width: 40px; height: 40px; border-radius: 50%; background: var(--teal-pale);
+        width: 42px; height: 42px; border-radius: 50%; background: rgba(13,148,136,.1);
         display: flex; align-items: center; justify-content: center; color: var(--teal);
         font-size: 18px;
     }
@@ -77,57 +80,52 @@
     .chat-header-info { flex: 1; }
     .chat-header-name { font-size: 16px; font-weight: 800; color: var(--gray-800); }
     .chat-header-email { font-size: 12px; color: var(--gray-500); }
-    
-    .chat-messages { 
-        flex: 1; padding: 24px; overflow-y: auto; 
-        display: flex; flex-direction: column; gap: 12px;
-        background: var(--gray-50);
+
+    .chat-messages {
+        flex: 1; padding: 20px; overflow-y: auto;
+        display: flex; flex-direction: column; gap: 10px;
+        background: #f8fafc;
     }
-    .message { 
-        max-width: 70%; padding: 12px 16px; border-radius: 12px; 
-        font-size: 14px; line-height: 1.5; 
+    .message {
+        max-width: 70%; padding: 11px 16px; border-radius: 16px;
+        font-size: 14px; line-height: 1.5;
     }
-    .message.sent { 
-        align-self: flex-end; background: var(--teal); color: #fff; 
-        border-bottom-right-radius: 4px; 
+    .message.sent {
+        align-self: flex-end; background: var(--teal); color: #fff;
+        border-bottom-right-radius: 4px;
     }
-    .message.received { 
-        align-self: flex-start; background: #fff; color: var(--gray-800); 
-        border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.05);
+    .message.received {
+        align-self: flex-start; background: #fff; color: var(--gray-800);
+        border-bottom-left-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
     }
-    .message-time {
-        font-size: 11px; margin-top: 4px; opacity: 0.7;
+    .message-time { font-size: 11px; margin-top: 4px; opacity: 0.65; }
+
+    .chat-input {
+        padding: 16px 20px; border-top: 1px solid var(--gray-100);
+        display: flex; gap: 10px; background: #fff; border-radius: 0 0 20px 20px;
     }
-    
-    .chat-input { 
-        padding: 20px 24px; border-top: 1px solid var(--gray-200); 
-        display: flex; gap: 12px; background: #fff;
+    .chat-input input {
+        flex: 1; padding: 11px 18px; border: 1.5px solid var(--gray-200);
+        border-radius: 100px; font-size: 14px; font-family: inherit;
+        transition: all .2s;
     }
-    .chat-input input { 
-        flex: 1; padding: 12px 16px; border: 1.5px solid var(--gray-200); 
-        border-radius: 12px; font-size: 14px; font-family: inherit;
-    }
-    .chat-input input:focus { 
-        outline: none; border-color: var(--teal); 
+    .chat-input input:focus {
+        outline: none; border-color: var(--teal);
         box-shadow: 0 0 0 3px rgba(13,148,136,.1);
     }
-    .chat-input button { 
-        padding: 12px 24px; background: var(--teal); color: #fff; 
-        border: none; border-radius: 12px; font-weight: 700; cursor: pointer;
+    .chat-input button {
+        padding: 11px 22px; background: var(--teal); color: #fff;
+        border: none; border-radius: 100px; font-weight: 700; cursor: pointer;
         transition: all .2s; display: flex; align-items: center; gap: 6px;
     }
     .chat-input button:hover { background: var(--teal-dark); }
-    .chat-input button:disabled { 
-        background: var(--gray-300); cursor: not-allowed; 
-    }
-    
-    .welcome-message {
-        text-align: center; padding: 60px 24px; color: var(--gray-400);
-    }
+    .chat-input button:disabled { background: var(--gray-300); cursor: not-allowed; }
+
+    .welcome-message { text-align: center; padding: 60px 24px; color: var(--gray-400); }
     .welcome-message i { font-size: 48px; margin-bottom: 12px; display: block; }
     .welcome-message h3 { font-size: 18px; color: var(--gray-700); margin-bottom: 8px; }
     .welcome-message p { font-size: 14px; }
-    
+
     @media (max-width: 768px) {
         .chat-container { grid-template-columns: 1fr; height: auto; }
         .patient-list { max-height: 300px; }
@@ -136,7 +134,7 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div class="chat-page-wrapper">
     <div class="chat-container">
         <!-- Patient List Sidebar -->
         <div class="patient-list">

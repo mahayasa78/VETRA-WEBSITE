@@ -3,10 +3,10 @@
 
 @push('styles')
 <style>
-    .profile-container { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+    .profile-container { max-width: 900px; margin: 0 auto; padding: 72px 24px; }
     .profile-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        padding: 32px; margin-bottom: 24px; box-shadow: var(--shadow);
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+        padding: 40px; margin-bottom: 24px; box-shadow: var(--shadow);
     }
     .profile-header { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; position: relative; }
     .profile-avatar-wrapper { position: relative; }
@@ -28,7 +28,7 @@
         display: flex; gap: 8px; margin-top: 8px;
     }
     .photo-actions button {
-        padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+        padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
         border: none; cursor: pointer; transition: all .2s; font-family: inherit;
     }
     .btn-upload-photo {
@@ -43,13 +43,14 @@
     .profile-info .role-badge {
         display: inline-flex; align-items: center; gap: 6px;
         background: var(--teal-pale); color: var(--teal-dark);
-        padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        padding: 4px 14px; border-radius: 100px; font-size: 12px; font-weight: 700;
     }
     .form-group { margin-bottom: 20px; }
     .form-group label { display: block; font-size: 14px; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; }
     .form-group input, .form-group textarea {
-        width: 100%; padding: 12px 16px; border: 1.5px solid var(--gray-200);
-        border-radius: 10px; font-size: 15px; font-family: inherit;
+        width: 100%; padding: 12px 16px; border: 1.5px solid var(--border-color);
+        border-radius: var(--radius-sm); font-size: 15px; font-family: inherit;
+        background: var(--card-bg); color: var(--gray-800);
         transition: all .2s;
     }
     .form-group input:focus, .form-group textarea:focus {
@@ -57,13 +58,14 @@
     }
     .form-actions { display: flex; gap: 12px; margin-top: 24px; }
     .btn-save {
-        background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 12px;
+        background: var(--teal); color: #fff; padding: 13px 28px; border-radius: 100px;
         font-weight: 700; font-size: 15px; border: none; cursor: pointer; transition: all .2s;
+        box-shadow: 0 4px 12px rgba(13,148,136,.2);
     }
     .btn-save:hover { background: var(--teal-dark); transform: translateY(-1px); }
     .btn-cancel {
         background: var(--gray-100); color: var(--gray-700); padding: 13px 28px;
-        border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer;
+        border-radius: 100px; font-weight: 600; font-size: 15px; border: none; cursor: pointer;
     }
     .alert {
         padding: 14px 18px; border-radius: 12px; margin-bottom: 20px;
@@ -75,7 +77,7 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div style="padding-top:68px;background:var(--body-bg);min-height:100vh;">
     <div class="profile-container">
         <div style="margin-bottom:24px;">
             <h1 style="font-size:32px;font-weight:800;color:var(--gray-800);margin-bottom:8px;">Profil Saya</h1>
@@ -166,7 +168,7 @@
         };
 
         const avatarContent = user.profile_pic 
-            ? `<img src="${user.profile_pic.startsWith('http') ? user.profile_pic : '/storage/' + user.profile_pic}" alt="${user.name}">`
+            ? `<img src="${(user.profile_pic.startsWith('http') || user.profile_pic.startsWith('/')) ? user.profile_pic : '/storage/' + user.profile_pic}" alt="${user.name}">`
             : '<i class="fa-solid fa-user"></i>';
 
         document.getElementById('profileHeader').innerHTML = `

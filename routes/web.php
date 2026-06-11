@@ -55,13 +55,14 @@ Route::get('/klinik', function () {
                 }
                 
                 return (object)[
-                    'id' => $clinic->id,
-                    'nama_klinik' => $clinic->name ?? 'Klinik',
-                    'alamat' => $profile->address ?? '-',
-                    'no_hp' => $profile->phone ?? null,
-                    'jam_operasional' => $jamOperasional,
-                    'deskripsi' => $clinic->bio ?? null,
-                    'doctors' => $clinicDoctors
+                    'id'             => $clinic->id,
+                    'nama_klinik'    => $clinic->name ?? 'Klinik',
+                    'alamat'         => $profile->address ?? '-',
+                    'no_hp'          => $profile->phone ?? null,
+                    'jam_operasional'=> $jamOperasional,
+                    'deskripsi'      => $clinic->bio ?? null,
+                    'doctors'        => $clinicDoctors,
+                    'user'           => (object)['profile_pic' => $clinic->profile_pic ?? null],
                 ];
             });
 
@@ -82,34 +83,53 @@ Route::get('/klinik', function () {
                     }
                 }
                 return (object)[
-                    'id' => $docProfile->id,
-                    'name' => $docProfile->user->name ?? 'Dokter Hewan',
-                    'email' => $docProfile->user->email ?? null,
+                    'id'        => $docProfile->id,
+                    'user_id'   => $docProfile->user_id,
+                    'name'      => $docProfile->user->name ?? 'Dokter Hewan',
+                    'email'     => $docProfile->user->email ?? null,
                     'spesialis' => $docProfile->spesialis ?? 'Umum',
-                    'clinic' => $clinicData
+                    'profile_pic' => $docProfile->user->profile_pic ?? null,
+                    'clinic'    => $clinicData
                 ];
             });
 
         // Format ke JSON untuk JavaScript
         $clinicsJson = $clinics->map(function($c) {
             return [
-                'id' => $c->id,
-                'nama_klinik' => $c->nama_klinik,
-                'alamat' => $c->alamat,
-                'no_hp' => $c->no_hp,
+                'id'              => $c->id,
+                'nama_klinik'     => $c->nama_klinik,
+                'alamat'          => $c->alamat,
+                'no_hp'           => $c->no_hp,
                 'jam_operasional' => $c->jam_operasional,
-                'deskripsi' => $c->deskripsi,
-                'doctors' => $c->doctors->map(function($d) {
+                'deskripsi'       => $c->deskripsi,
+                'profile_pic'     => $c->user->profile_pic ?? null,
+                'doctors'         => $c->doctors->map(function($d) {
                     return [
-                        'id' => $d->id,
-                        'name' => $d->user->name ?? 'Dokter',
-                        'spesialis' => $d->spesialis ?? 'Umum'
+                        'id'          => $d->id,
+                        'name'        => $d->user->name ?? 'Dokter',
+                        'spesialis'   => $d->spesialis ?? 'Umum',
+                        'profile_pic' => $d->user->profile_pic ?? null,
                     ];
                 })
             ];
         });
 
-        $doctorsJson = $doctors;
+        $doctorsJson = $doctors->map(function($d) {
+            return [
+                'id'          => $d->id,
+                'user_id'     => $d->user_id,
+                'name'        => $d->name,
+                'email'       => $d->email,
+                'spesialis'   => $d->spesialis,
+                'profile_pic' => $d->profile_pic ?? null,
+                'clinic'      => $d->clinic ? [
+                    'id'          => $d->clinic->id,
+                    'nama_klinik' => $d->clinic->nama_klinik,
+                    'alamat'      => $d->clinic->alamat,
+                    'no_hp'       => $d->clinic->no_hp,
+                ] : null,
+            ];
+        });
 
     } catch (\Exception $e) {
         $clinics = collect([]);

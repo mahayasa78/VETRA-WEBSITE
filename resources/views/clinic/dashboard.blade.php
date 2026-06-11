@@ -4,19 +4,32 @@
 @push('styles')
 <style>
     .clinic-dashboard { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
-    
-    .page-header { margin-bottom: 32px; }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); margin-bottom: 8px; }
-    .page-header p { font-size: 15px; color: var(--gray-500); }
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
+    }
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px; opacity: 0.06;
+        transition: background .3s;
+    }
+    .page-header-banner .page-header-inner {
+        max-width: 1200px; margin: 0 auto; padding: 36px 32px;
+        position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-banner .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-banner .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.75); }
     
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 32px; }
     .stat-card {
-        background: #fff; border-radius: 16px; padding: 24px; border: 1px solid var(--gray-200);
-        box-shadow: var(--shadow); transition: all .3s;
+        background: var(--card-bg); border-radius: var(--radius-lg); padding: 24px; border: 1px solid var(--border-color);
+        box-shadow: var(--shadow); transition: all .35s;
     }
-    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--teal-light); }
     .stat-icon {
-        width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center;
+        width: 48px; height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center;
         justify-content: center; font-size: 24px; margin-bottom: 16px;
     }
     .stat-card.total .stat-icon { background: #dbeafe; color: #3b82f6; }
@@ -28,7 +41,7 @@
     .stat-label { font-size: 14px; color: var(--gray-500); }
     
     .section-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
         box-shadow: var(--shadow); padding: 28px;
     }
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
@@ -41,29 +54,29 @@
     
     .bookings-table { width: 100%; border-collapse: collapse; }
     .bookings-table th {
-        text-align: left; padding: 12px 16px; background: var(--gray-50);
+        text-align: left; padding: 14px 16px; background: var(--gray-50);
         font-size: 13px; font-weight: 700; color: var(--gray-600);
-        border-bottom: 2px solid var(--gray-200);
+        border-bottom: 2px solid var(--border-color);
     }
     .bookings-table td {
-        padding: 14px 16px; border-bottom: 1px solid var(--gray-100);
+        padding: 14px 16px; border-bottom: 1px solid var(--border-color);
         font-size: 14px; color: var(--gray-700);
     }
     .bookings-table tr:hover { background: var(--gray-50); }
     
     .patient-cell { display: flex; align-items: center; gap: 12px; }
     .patient-avatar {
-        width: 40px; height: 40px; border-radius: 10px; background: var(--teal-pale);
+        width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--teal-pale);
         display: flex; align-items: center; justify-content: center; font-size: 18px;
-        color: var(--teal); flex-shrink: 0;
+        color: var(--teal); flex-shrink: 0; overflow: hidden;
     }
-    .patient-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
-    .patient-info { flex: 1; }
+    .patient-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .patient-info { flex: 1; min-width: 0; }
     .patient-name { font-weight: 600; color: var(--gray-800); }
     .patient-pet { font-size: 12px; color: var(--gray-500); }
     
     .status-badge {
-        padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+        padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 700;
         white-space: nowrap; display: inline-block;
     }
     .status-badge.pending { background: #fef3c7; color: #f59e0b; }
@@ -89,12 +102,16 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
-    <div class="clinic-dashboard">
-        <div class="page-header">
+<div class="page-header-banner" style="padding-top:72px;">
+    <div class="page-header-inner">
+        <div>
             <h1>🏥 Dashboard Klinik</h1>
             <p>Selamat datang kembali, <span id="clinicName">Klinik</span></p>
         </div>
+    </div>
+</div>
+<div style="background:var(--body-bg);min-height:calc(100vh - 72px);">
+    <div class="clinic-dashboard">
 
         <!-- Stats Grid -->
         <div class="stats-grid" id="statsGrid">
@@ -259,7 +276,7 @@
                                         <div class="patient-cell">
                                             <div class="patient-avatar">
                                                 ${userProfilePic 
-                                                    ? `<img src="${userProfilePic.startsWith('http') ? userProfilePic : '/storage/' + userProfilePic}" alt="${userName}">` 
+                                                    ? `<img src="${(userProfilePic.startsWith('http') || userProfilePic.startsWith('/')) ? userProfilePic : '/storage/' + userProfilePic}" alt="${userName}">` 
                                                     : '<i class="fa-solid fa-user"></i>'}
                                             </div>
                                             <div class="patient-info">

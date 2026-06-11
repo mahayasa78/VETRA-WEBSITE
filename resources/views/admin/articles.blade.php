@@ -3,23 +3,40 @@
 
 @push('styles')
 <style>
-    .admin-articles { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
-    .page-header { margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); }
-    
-    .btn-primary {
-        padding: 12px 24px; background: var(--teal); color: #fff;
-        border: none; border-radius: 12px; font-size: 14px; font-weight: 700;
-        cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 8px;
+    .admin-articles { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
     }
-    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
-    
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px;
+        opacity: var(--theme-pattern-opacity, 0.04);
+        transition: background .3s;
+    }
+    .page-header-inner {
+        max-width: 1400px; margin: 0 auto; padding: 36px 32px;
+        position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.65); }
+
+    .btn-primary {
+        padding: 11px 22px; background: rgba(255,255,255,.15); color: #fff;
+        border: 1.5px solid rgba(255,255,255,.3); border-radius: 100px; font-size: 14px; font-weight: 700;
+        cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 8px;
+        backdrop-filter: blur(8px);
+    }
+    .btn-primary:hover { background: rgba(255,255,255,.25); transform: translateY(-1px); }
+
     .filter-tabs {
-        display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px;
-        border: 1px solid var(--gray-200); margin-bottom: 24px; flex-wrap: wrap;
+        display: flex; gap: 6px; background: #fff; padding: 5px;
+        border-radius: 100px; border: 1px solid var(--gray-200); margin-bottom: 24px; flex-wrap: wrap;
     }
     .filter-tab {
-        padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
+        padding: 9px 20px; border-radius: 100px; font-size: 14px; font-weight: 600;
         border: none; background: transparent; color: var(--gray-600); cursor: pointer;
         transition: all .2s;
     }
@@ -32,58 +49,56 @@
     }
     
     .article-card {
-        background: #fff; border-radius: 16px; overflow: hidden;
-        border: 1px solid var(--gray-200); box-shadow: var(--shadow);
-        transition: all .2s; cursor: pointer;
+        background: #fff; border-radius: 20px; overflow: hidden;
+        border: 1px solid var(--gray-100); box-shadow: 0 2px 12px rgba(0,0,0,.06);
+        transition: all .25s; cursor: pointer;
     }
-    .article-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
-    
+    .article-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,.12); border-color: var(--teal); }
+
     .article-img {
         width: 100%; height: 180px; object-fit: cover; background: var(--gray-100);
     }
-    
-    .article-body {
-        padding: 20px;
-    }
-    
+
+    .article-body { padding: 20px; }
+
     .article-title {
-        font-size: 18px; font-weight: 700; color: var(--gray-800);
+        font-size: 17px; font-weight: 700; color: var(--gray-800);
         margin-bottom: 8px; line-height: 1.4;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
         overflow: hidden;
     }
-    
+
     .article-desc {
-        font-size: 14px; color: var(--gray-600); line-height: 1.6;
+        font-size: 13px; color: var(--gray-600); line-height: 1.6;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
         overflow: hidden; margin-bottom: 16px;
     }
-    
+
     .article-meta {
         display: flex; justify-content: space-between; align-items: center;
-        font-size: 13px; color: var(--gray-500); margin-bottom: 12px;
+        font-size: 12px; color: var(--gray-500); margin-bottom: 12px;
     }
-    
+
     .status-badge {
-        display: inline-block; padding: 4px 12px; border-radius: 8px;
-        font-size: 12px; font-weight: 600;
+        display: inline-block; padding: 4px 14px; border-radius: 100px;
+        font-size: 12px; font-weight: 700;
     }
-    .status-badge.published { background: #d1fae5; color: #10b981; }
-    .status-badge.draft { background: #fef3c7; color: #f59e0b; }
-    
+    .status-badge.published { background: #d1fae5; color: #059669; }
+    .status-badge.draft { background: #fef3c7; color: #d97706; }
+
     .article-actions {
         display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--gray-100);
     }
-    
+
     .btn-edit, .btn-delete {
-        flex: 1; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 600;
+        flex: 1; padding: 8px; border-radius: 100px; font-size: 13px; font-weight: 600;
         border: none; cursor: pointer; transition: all .2s; display: flex;
         align-items: center; justify-content: center; gap: 6px;
     }
-    
-    .btn-edit { background: #dbeafe; color: #3b82f6; }
-    .btn-edit:hover { background: #3b82f6; color: #fff; }
-    
+
+    .btn-edit { background: #dbeafe; color: #2563eb; }
+    .btn-edit:hover { background: #2563eb; color: #fff; }
+
     .btn-delete { background: #fee2e2; color: #dc2626; }
     .btn-delete:hover { background: #dc2626; color: #fff; }
     
@@ -152,18 +167,22 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div class="page-header-banner" style="padding-top:68px;">
+    <div class="page-header-inner">
+        <div>
+            <h1>📰 Kelola Artikel</h1>
+            <p>Buat, edit, dan kelola semua artikel Vetra</p>
+        </div>
+        <button class="btn-primary" onclick="openCreateModal()">
+            <i class="fa-solid fa-plus"></i> Buat Artikel Baru
+        </button>
+    </div>
+</div>
+<div style="background:var(--gray-50);min-height:100vh;">
     <div class="admin-articles">
         <div class="alert success" id="successAlert">
             <i class="fa-solid fa-circle-check"></i>
             <span id="successMessage"></span>
-        </div>
-        
-        <div class="page-header">
-            <h1>📰 Kelola Artikel</h1>
-            <button class="btn-primary" onclick="openCreateModal()">
-                <i class="fa-solid fa-plus"></i> Buat Artikel Baru
-            </button>
         </div>
 
         <div class="filter-tabs">

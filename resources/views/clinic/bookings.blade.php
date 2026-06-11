@@ -4,45 +4,56 @@
 @push('styles')
 <style>
     .bookings-container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
-    
-    .page-header { 
-        display: flex; justify-content: space-between; align-items: center; 
-        margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+
+    /* Full-width gradient header */
+    .page-header-banner {
+        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+        padding: 0; margin-bottom: 0; position: relative; overflow: hidden;
     }
-    .page-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); }
+    .page-header-banner::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--theme-pattern) repeat; background-size: 600px; opacity: 0.06;
+        transition: background .3s;
+    }
+    .page-header-banner .page-header-inner {
+        max-width: 1200px; margin: 0 auto; padding: 36px 32px;
+        position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .page-header-banner .page-header-inner h1 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .page-header-banner .page-header-inner p { font-size: 14px; color: rgba(255,255,255,.75); }
     
     .filter-tabs {
-        display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px;
-        border: 1px solid var(--gray-200);
+        display: flex; gap: 6px; background: rgba(255,255,255,.12); padding: 5px;
+        border-radius: 100px; border: 1px solid rgba(255,255,255,.2); flex-wrap: wrap;
     }
     .filter-tab {
-        padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
-        border: none; background: transparent; color: var(--gray-600); cursor: pointer;
+        padding: 10px 22px; border-radius: 100px; font-size: 14px; font-weight: 600;
+        border: none; background: transparent; color: rgba(255,255,255,.8); cursor: pointer;
         transition: all .2s;
     }
-    .filter-tab:hover { background: var(--gray-100); color: var(--gray-800); }
-    .filter-tab.active { background: var(--teal); color: #fff; }
+    .filter-tab:hover { background: rgba(255,255,255,.15); color: #fff; }
+    .filter-tab.active { background: #fff; color: #4f46e5; }
     
     .bookings-list { display: flex; flex-direction: column; gap: 16px; }
     .booking-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        box-shadow: var(--shadow); overflow: hidden; transition: all .3s;
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+        box-shadow: var(--shadow); overflow: hidden; transition: all .35s;
     }
-    .booking-card:hover { box-shadow: var(--shadow-lg); border-color: var(--teal); }
+    .booking-card:hover { box-shadow: var(--shadow-lg); border-color: var(--teal); transform: translateY(-4px); }
     
     .booking-header {
         padding: 20px 24px; display: flex; justify-content: space-between; 
-        align-items: start; gap: 16px; border-bottom: 1px solid var(--gray-100);
+        align-items: start; gap: 16px; border-bottom: 1px solid var(--border-color);
     }
     .booking-patient-info { display: flex; gap: 16px; align-items: start; flex: 1; }
     .patient-avatar {
-        width: 60px; height: 60px; border-radius: 12px; background: var(--teal-pale);
+        width: 60px; height: 60px; border-radius: var(--radius-sm); background: var(--teal-pale);
         display: flex; align-items: center; justify-content: center; font-size: 28px;
-        color: var(--teal); flex-shrink: 0;
+        color: var(--teal); flex-shrink: 0; overflow: hidden;
     }
-    .patient-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .patient-avatar img { width: 100%; height: 100%; object-fit: cover; }
     
-    .patient-details { flex: 1; }
+    .patient-details { flex: 1; min-width: 0; }
     .patient-name { font-size: 18px; font-weight: 700; color: var(--gray-800); margin-bottom: 4px; }
     .patient-contact {
         font-size: 13px; color: var(--gray-500); display: flex; align-items: center; 
@@ -50,12 +61,12 @@
     }
     .pet-badge {
         display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-        background: var(--teal-pale); color: var(--teal-dark); border-radius: 8px;
+        background: var(--teal-pale); color: var(--teal-dark); border-radius: 100px;
         font-size: 13px; font-weight: 600;
     }
     
     .status-badge {
-        padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+        padding: 8px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
         white-space: nowrap;
     }
     .status-badge.pending { background: #fef3c7; color: #f59e0b; }
@@ -67,7 +78,7 @@
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; }
     .info-item { display: flex; align-items: center; gap: 10px; }
     .info-icon {
-        width: 36px; height: 36px; border-radius: 8px; display: flex;
+        width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex;
         align-items: center; justify-content: center; background: var(--gray-100);
         color: var(--teal); font-size: 16px; flex-shrink: 0;
     }
@@ -76,22 +87,22 @@
     .info-value { font-size: 14px; font-weight: 600; color: var(--gray-800); }
     
     .complaint-box {
-        background: var(--gray-50); border-radius: 12px; padding: 16px; margin-top: 12px;
+        background: var(--gray-50); border-radius: var(--radius-sm); padding: 16px; margin-top: 12px;
         border-left: 3px solid var(--teal);
     }
     .complaint-label { font-size: 12px; font-weight: 700; color: var(--gray-600); margin-bottom: 6px; }
     .complaint-text { font-size: 14px; color: var(--gray-700); line-height: 1.5; }
     
     .notes-box {
-        background: #fef3c7; border-radius: 12px; padding: 16px; margin-top: 12px;
+        background: #fef3c7; border-radius: var(--radius-sm); padding: 16px; margin-top: 12px;
         border-left: 3px solid #f59e0b;
     }
     .notes-label { font-size: 12px; font-weight: 700; color: #92400e; margin-bottom: 6px; }
     .notes-text { font-size: 14px; color: #78350f; line-height: 1.5; }
     
     .empty-state {
-        text-align: center; padding: 80px 24px; background: #fff;
-        border-radius: 16px; border: 1px solid var(--gray-200);
+        text-align: center; padding: 80px 24px; background: var(--card-bg);
+        border-radius: var(--radius-lg); border: 1px solid var(--border-color);
     }
     .empty-state i { font-size: 64px; color: var(--gray-300); margin-bottom: 16px; }
     .empty-state p { font-size: 16px; color: var(--gray-500); }
@@ -102,18 +113,22 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
-    <div class="bookings-container">
-        <div class="page-header">
+<div class="page-header-banner" style="padding-top:72px;">
+    <div class="page-header-inner">
+        <div>
             <h1>📋 Booking Klinik</h1>
-            <div class="filter-tabs">
-                <button class="filter-tab active" onclick="filterBookings('all')">Semua</button>
-                <button class="filter-tab" onclick="filterBookings('pending')">Menunggu</button>
-                <button class="filter-tab" onclick="filterBookings('confirmed')">Terkonfirmasi</button>
-                <button class="filter-tab" onclick="filterBookings('done')">Selesai</button>
-            </div>
+            <p>Kelola semua permintaan booking di klinik Anda</p>
         </div>
-
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterBookings('all')">Semua</button>
+            <button class="filter-tab" onclick="filterBookings('pending')">Menunggu</button>
+            <button class="filter-tab" onclick="filterBookings('confirmed')">Terkonfirmasi</button>
+            <button class="filter-tab" onclick="filterBookings('done')">Selesai</button>
+        </div>
+    </div>
+</div>
+<div style="background:transparent;min-height:calc(100vh - 72px);">
+    <div class="bookings-container">
         <div id="bookingsList">
             <div class="loading-spinner">
                 <i class="fa-solid fa-spinner fa-spin"></i>
@@ -256,7 +271,7 @@
                     <div class="booking-patient-info">
                         <div class="patient-avatar">
                             ${userProfilePic 
-                                ? `<img src="${userProfilePic.startsWith('http') ? userProfilePic : '/storage/' + userProfilePic}" alt="${userName}">` 
+                                ? `<img src="${(userProfilePic.startsWith('http') || userProfilePic.startsWith('/')) ? userProfilePic : '/storage/' + userProfilePic}" alt="${userName}">` 
                                 : '<i class="fa-solid fa-user"></i>'}
                         </div>
                         <div class="patient-details">

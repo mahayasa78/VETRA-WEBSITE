@@ -6,7 +6,7 @@
     .chatbot-container {
         max-width: 1000px;
         margin: 0 auto;
-        padding: 40px 24px;
+        padding: 72px 24px 40px;
         min-height: calc(100vh - 68px);
         display: flex;
         flex-direction: column;
@@ -34,11 +34,11 @@
         position: absolute;
         top: 0;
         right: 0;
-        padding: 8px 16px;
-        background: var(--gray-100);
+        padding: 8px 18px;
+        background: var(--card-bg);
         color: var(--gray-600);
-        border: 1px solid var(--gray-200);
-        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        border-radius: 100px;
         font-size: 13px;
         cursor: pointer;
         transition: all 0.2s;
@@ -51,12 +51,14 @@
         background: #fee;
         color: #dc2626;
         border-color: #fca5a5;
+        transform: translateY(-1px);
     }
     
     .chat-card {
-        background: #fff;
-        border-radius: 20px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow-lg);
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -69,7 +71,7 @@
         overflow-y: auto;
         max-height: 500px;
         min-height: 400px;
-        background: #f8fafc;
+        background: var(--body-bg);
     }
     
     .message {
@@ -94,7 +96,7 @@
     .message-bubble {
         max-width: 70%;
         padding: 14px 18px;
-        border-radius: 16px;
+        border-radius: var(--radius);
         position: relative;
     }
     
@@ -105,9 +107,9 @@
     }
     
     .message.bot .message-bubble {
-        background: white;
+        background: var(--card-bg);
         color: var(--gray-800);
-        border: 1px solid var(--gray-200);
+        border: 1px solid var(--border-color);
         border-bottom-left-radius: 4px;
     }
     
@@ -176,8 +178,8 @@
     
     .chat-input-container {
         padding: 20px 24px;
-        background: white;
-        border-top: 1px solid var(--gray-200);
+        background: var(--card-bg);
+        border-top: 1px solid var(--border-color);
     }
     
     .chat-input-wrapper {
@@ -188,14 +190,16 @@
     
     .chat-input {
         flex: 1;
-        padding: 14px 18px;
-        border: 2px solid var(--gray-200);
-        border-radius: 12px;
+        padding: 14px 20px;
+        border: 1.5px solid var(--border-color);
+        border-radius: 26px;
         font-size: 15px;
         font-family: inherit;
         resize: none;
         min-height: 52px;
         max-height: 120px;
+        background: var(--body-bg);
+        color: var(--gray-800);
         transition: all 0.2s;
     }
     
@@ -211,7 +215,7 @@
         background: var(--teal);
         color: white;
         border: none;
-        border-radius: 12px;
+        border-radius: 50%;
         font-size: 20px;
         cursor: pointer;
         transition: all 0.2s;
@@ -219,12 +223,20 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        box-shadow: 0 4px 12px rgba(13,148,136,.2);
     }
     
     .send-button:hover {
         background: var(--teal-dark);
         transform: translateY(-2px);
     }
+    .send-button:disabled {
+        background: var(--gray-300);
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+</style>
     
     .send-button:active {
         transform: translateY(0);
@@ -259,8 +271,8 @@
     
     .quick-question-btn {
         padding: 10px 16px;
-        background: var(--gray-50);
-        border: 1px solid var(--gray-200);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
         border-radius: 8px;
         font-size: 13px;
         color: var(--gray-700);
@@ -318,7 +330,7 @@
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div style="padding-top:68px;background:var(--body-bg);min-height:100vh;">
     <div class="chatbot-container">
         <div class="chatbot-header">
             <h1>🤖 AI Chatbot Konsultasi</h1>

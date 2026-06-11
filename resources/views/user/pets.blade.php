@@ -3,38 +3,39 @@
 
 @push('styles')
 <style>
-    .pets-container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+    .pets-container { max-width: 1100px; margin: 0 auto; padding: 72px 24px; }
     .pets-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
     .pets-header h1 { font-size: 32px; font-weight: 800; color: var(--gray-800); }
     .btn-add-pet {
-        background: var(--teal); color: #fff; padding: 12px 24px; border-radius: 12px;
+        background: var(--teal); color: #fff; padding: 12px 26px; border-radius: 100px;
         font-weight: 700; font-size: 14px; border: none; cursor: pointer;
         display: flex; align-items: center; gap: 8px; transition: all .2s;
+        box-shadow: 0 4px 12px rgba(13,148,136,.2);
     }
     .btn-add-pet:hover { background: var(--teal-dark); transform: translateY(-1px); }
 
     .pets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
     .pet-card {
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
-        overflow: hidden; transition: all .3s; box-shadow: var(--shadow);
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+        overflow: hidden; transition: all .35s; box-shadow: var(--shadow);
     }
-    .pet-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--teal); }
+    .pet-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--teal); }
 
     .pet-image {
-        height: 180px; background: linear-gradient(135deg, var(--teal-pale), #dbeafe);
+        height: 180px; background: linear-gradient(135deg, var(--teal-50), var(--border-color));
         display: flex; align-items: center; justify-content: center;
         font-size: 64px; color: var(--teal); position: relative;
     }
     .pet-image img { width: 100%; height: 100%; object-fit: cover; }
 
-    .pet-body { padding: 20px; }
+    .pet-body { padding: 24px; }
     .pet-name { font-size: 20px; font-weight: 800; color: var(--gray-800); margin-bottom: 8px; }
     .pet-info { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; font-size: 14px; color: var(--gray-600); }
     .pet-info i { color: var(--teal); width: 18px; }
 
-    .pet-actions { display: flex; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gray-100); }
+    .pet-actions { display: flex; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border-color); }
     .btn-edit, .btn-delete {
-        flex: 1; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 600;
+        flex: 1; padding: 10px; border-radius: 100px; font-size: 13px; font-weight: 600;
         border: none; cursor: pointer; transition: all .2s; display: flex; align-items: center;
         justify-content: center; gap: 6px;
     }
@@ -45,14 +46,14 @@
 
     .state-box {
         grid-column: 1 / -1; text-align: center; padding: 80px 24px;
-        background: #fff; border-radius: 16px; border: 1px solid var(--gray-200);
+        background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-color);
     }
     .state-box i  { font-size: 64px; margin-bottom: 16px; display: block; }
     .state-box p  { font-size: 16px; color: var(--gray-500); margin-bottom: 12px; }
     .retry-btn {
         display: inline-flex; align-items: center; gap: 6px;
-        margin-top: 4px; padding: 10px 20px; background: var(--teal); color: #fff;
-        border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; font-family: inherit;
+        margin-top: 4px; padding: 10px 22px; background: var(--teal); color: #fff;
+        border-radius: 100px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; font-family: inherit;
     }
 
     /* Alert bar */
@@ -67,13 +68,13 @@
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
-        background: #fff; border-radius: 20px; padding: 32px; width: 100%; max-width: 500px;
-        box-shadow: 0 20px 60px rgba(0,0,0,.3); max-height: 90vh; overflow-y: auto;
+        background: var(--card-bg); border-radius: var(--radius-lg); padding: 32px; width: 100%; max-width: 500px;
+        box-shadow: var(--shadow-xl); max-height: 90vh; overflow-y: auto; border: 1px solid var(--border-color);
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
     .modal-header h3 { font-size: 20px; font-weight: 800; color: var(--gray-800); }
     .modal-close {
-        width: 32px; height: 32px; border-radius: 50%; background: var(--gray-100);
+        width: 32px; height: 32px; border-radius: 50%; background: var(--border-color);
         border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
         color: var(--gray-600); transition: all .2s;
     }
@@ -82,21 +83,22 @@
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; }
     .form-group input, .form-group select, .form-group textarea {
-        width: 100%; padding: 11px 14px; border: 1.5px solid var(--gray-200);
-        border-radius: 10px; font-size: 14px; font-family: inherit; transition: all .2s;
+        width: 100%; padding: 11px 14px; border: 1.5px solid var(--border-color);
+        border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; transition: all .2s;
+        background: var(--card-bg); color: var(--gray-800);
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
         outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.1);
     }
     .modal-actions { display: flex; gap: 10px; margin-top: 24px; }
-    .btn-cancel { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--gray-100); color: var(--gray-700); border: none; cursor: pointer; }
-    .btn-save   { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 700; background: var(--teal); color: #fff; border: none; cursor: pointer; }
+    .btn-cancel { flex: 1; padding: 12px; border-radius: 100px; font-size: 14px; font-weight: 600; background: var(--gray-100); color: var(--gray-700); border: none; cursor: pointer; }
+    .btn-save   { flex: 1; padding: 12px; border-radius: 100px; font-size: 14px; font-weight: 700; background: var(--teal); color: #fff; border: none; cursor: pointer; }
     .btn-save:hover { background: var(--teal-dark); }
 </style>
 @endpush
 
 @section('content')
-<div style="padding-top:68px;background:var(--gray-50);min-height:100vh;">
+<div style="padding-top:68px;background:var(--body-bg);min-height:100vh;">
     <div class="pets-container">
         <div id="alertBar" class="alert-bar">
             <i class="fa-solid fa-circle-check"></i>

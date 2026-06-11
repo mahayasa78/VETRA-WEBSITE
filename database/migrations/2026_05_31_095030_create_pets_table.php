@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('species'); // anjing, kucing, burung, dll
             $table->string('breed')->nullable();
-            $table->integer('age')->nullable(); // dalam bulan
+            $table->decimal('age', 4, 1)->nullable(); // dalam tahun (e.g., 2.5)
             $table->decimal('weight', 5, 2)->nullable();
             $table->enum('gender', ['male', 'female', 'unknown'])->default('unknown');
             $table->string('photo')->nullable();

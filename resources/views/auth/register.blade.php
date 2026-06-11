@@ -4,36 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar — Vetra</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
         :root {
-            --teal:#0bbfb0; --teal-dark:#0d9488; --teal-deeper:#0f766e;
-            --teal-pale:#ccfbf1; --teal-50:#f0fdfa;
-            --coral:#f97316; --coral-dark:#ea580c;
-            --gray-50:#f8fafc; --gray-100:#f1f5f9; --gray-200:#e2e8f0;
-            --gray-300:#cbd5e1; --gray-400:#94a3b8; --gray-500:#64748b;
-            --gray-600:#475569; --gray-700:#334155; --gray-800:#1e293b;
-            --red:#ef4444; --red-pale:#fef2f2; --green:#16a34a;
+            --teal:       #0d9488;
+            --teal-light: #14b8a6;
+            --teal-dark:  #0f766e;
+            --teal-pale:  #ccfbf1;
+            --coral:      #f97316;
+            --coral-dark: #ea580c;
+            --gray-50:    #f8fafc;
+            --gray-100:   #f1f5f9;
+            --gray-200:   #e2e8f0;
+            --gray-300:   #cbd5e1;
+            --gray-400:   #94a3b8;
+            --gray-500:   #64748b;
+            --gray-600:   #475569;
+            --gray-700:   #334155;
+            --gray-800:   #1e293b;
+            --red:        #ef4444;
+            --red-pale:   #fef2f2;
+            --green:      #16a34a;
         }
-        html, body { height:100%; font-family:'Plus Jakarta Sans',sans-serif; background:#dde3ec; }
-        body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 24px; }
+        html, body { height:100%; font-family:'Poppins',sans-serif; -webkit-font-smoothing: antialiased; background:#f0fdfa; }
+        body {
+            min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 24px;
+            position: relative;
+        }
+        body::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: url('/images/vet_pets_bg.png'); background-size: 600px;
+            opacity: 0.04; pointer-events: none; z-index: 0;
+        }
 
         /* CARD */
         .auth-wrap {
             display:grid; grid-template-columns:1fr 1fr;
             width:100%; max-width:960px;
-            border-radius:20px; overflow:hidden;
-            box-shadow:0 20px 60px rgba(0,0,0,.18);
+            border-radius:28px; overflow:hidden;
+            box-shadow:0 20px 60px rgba(13,148,136,.12);
+            position: relative; z-index: 1;
         }
 
         /* LEFT */
         .left-panel {
             position:relative;
-            background:linear-gradient(160deg, var(--teal) 0%, var(--teal-dark) 100%);
+            background:linear-gradient(135deg, var(--teal-dark) 0%, #0d9488 50%, #0bbfb0 100%);
             display:flex; flex-direction:column;
-            padding:40px 44px 0; overflow:hidden; min-height:560px;
+            padding:48px 48px 0; overflow:hidden; min-height:560px;
         }
         .left-panel::before {
             content:'\f1b0'; font-family:'Font Awesome 6 Free'; font-weight:900;
@@ -44,18 +64,18 @@
 
         .lp-brand {
             display:flex; align-items:center; gap:10px;
-            font-size:22px; font-weight:800; color:#fff;
+            font-size:24px; font-weight:800; color:#fff;
             text-decoration:none; position:relative; z-index:1; margin-bottom:28px;
         }
         .lp-brand i { font-size:22px; }
 
         .lp-text { position:relative; z-index:1; }
-        .lp-text h2 { font-size:30px; font-weight:800; color:#fff; line-height:1.2; margin-bottom:10px; }
-        .lp-text p  { font-size:14px; color:rgba(255,255,255,.85); line-height:1.7; margin-bottom:22px; max-width:260px; }
+        .lp-text h2 { font-size:30px; font-weight:700; color:#fff; line-height:1.2; margin-bottom:10px; letter-spacing: -0.5px; }
+        .lp-text p  { font-size:14px; color:rgba(255,255,255,.85); line-height:1.7; margin-bottom:22px; max-width:280px; }
 
         .feature-list { display:flex; flex-direction:column; gap:11px; position:relative; z-index:1; }
-        .feature-item { display:flex; align-items:center; gap:12px; font-size:14px; color:rgba(255,255,255,.88); font-weight:500; }
-        .fi-dot { width:30px; height:30px; border-radius:8px; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
+        .feature-item { display:flex; align-items:center; gap:12px; font-size:13px; color:rgba(255,255,255,.88); font-weight:500; }
+        .fi-dot { width:30px; height:30px; border-radius:10px; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
 
         /* image — di belakang teks */
         .lp-img-wrap {
@@ -75,25 +95,25 @@
 
         /* RIGHT */
         .right-panel {
-            background:#fff; padding:36px 48px;
+            background:#fff; padding:40px 48px;
             display:flex; flex-direction:column; justify-content:center; overflow-y:auto;
         }
 
         .back-link {
             display:inline-flex; align-items:center; gap:6px;
             font-size:13px; color:var(--gray-400); text-decoration:none;
-            margin-bottom:16px; transition:color .2s;
+            margin-bottom:16px; transition:color .2s; font-weight: 600;
         }
         .back-link:hover { color:var(--teal-dark); }
 
-        .form-title { font-size:30px; font-weight:800; color:var(--gray-800); margin-bottom:3px; }
+        .form-title { font-size:30px; font-weight:800; color:var(--gray-800); margin-bottom:3px; letter-spacing: -0.5px; }
         .form-sub   { font-size:14px; color:var(--gray-500); margin-bottom:20px; }
-        .form-sub a { color:var(--teal-dark); font-weight:700; text-decoration:none; }
+        .form-sub a { color:var(--teal); font-weight:700; text-decoration:none; }
         .form-sub a:hover { text-decoration:underline; }
 
         /* alerts */
         .alert-error, .alert-success {
-            display:none; border-radius:10px; padding:11px 14px;
+            display:none; border-radius:12px; padding:11px 14px;
             font-size:13px; line-height:1.6; margin-bottom:14px;
             align-items:flex-start; gap:8px;
         }
@@ -104,35 +124,35 @@
         /* form */
         .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
         .form-group { margin-bottom:14px; }
-        .form-group label { display:block; font-size:14px; font-weight:700; color:var(--gray-700); margin-bottom:6px; }
+        .form-group label { display:block; font-size:13px; font-weight:700; color:var(--gray-700); margin-bottom:6px; }
         .input-wrap { position:relative; }
-        .input-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--gray-400); font-size:15px; pointer-events:none; }
+        .input-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--gray-400); font-size:15px; pointer-events:none; }
         .input-wrap input {
-            width:100%; padding:13px 16px 13px 42px;
-            border:1.5px solid var(--gray-200); border-radius:10px;
-            font-size:15px; font-family:inherit; color:var(--gray-800);
+            width:100%; padding:13px 16px 13px 44px;
+            border:1.5px solid var(--gray-200); border-radius:100px;
+            font-size:14px; font-family:inherit; color:var(--gray-800);
             background:#fff; outline:none; transition:all .2s;
         }
-        .input-wrap input:focus { border-color:var(--teal-dark); box-shadow:0 0 0 3px rgba(13,148,136,.1); }
+        .input-wrap input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(13,148,136,.1); }
         .input-wrap input::placeholder { color:var(--gray-400); }
-        .pw-toggle { position:absolute; right:13px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--gray-400); font-size:16px; padding:4px; transition:color .2s; }
-        .pw-toggle:hover { color:var(--teal-dark); }
+        .pw-toggle { position:absolute; right:16px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--gray-400); font-size:16px; padding:4px; transition:color .2s; }
+        .pw-toggle:hover { color:var(--teal); }
         .input-wrap.has-toggle input { padding-right:44px; }
         .field-error { font-size:12px; color:var(--red); margin-top:4px; display:none; }
 
         /* submit */
         .btn-submit {
             width:100%; padding:14px;
-            background:var(--coral); color:#fff; border:none; border-radius:10px;
-            font-size:17px; font-weight:700; font-family:inherit; cursor:pointer;
+            background: linear-gradient(135deg, var(--coral), var(--coral-dark)); color:#fff; border:none; border-radius:100px;
+            font-size:16px; font-weight:700; font-family:inherit; cursor:pointer;
             transition:all .25s; display:flex; align-items:center; justify-content:center; gap:8px;
-            box-shadow:0 4px 16px rgba(249,115,22,.35);
+            box-shadow:0 4px 16px rgba(249,115,22,.25);
         }
-        .btn-submit:hover:not(:disabled) { background:var(--coral-dark); transform:translateY(-1px); box-shadow:0 8px 24px rgba(249,115,22,.4); }
+        .btn-submit:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 8px 24px rgba(249,115,22,.35); }
         .btn-submit:disabled { opacity:.65; cursor:not-allowed; transform:none; }
 
         .auth-footer { text-align:center; margin-top:14px; font-size:14px; color:var(--gray-500); }
-        .auth-footer a { color:var(--teal-dark); font-weight:700; text-decoration:none; }
+        .auth-footer a { color:var(--teal); font-weight:700; text-decoration:none; }
         .auth-footer a:hover { text-decoration:underline; }
 
         @media (max-width:700px) {
